@@ -1,4 +1,3 @@
-
 # Minecraft Mixin Guidelines
 
 This document defines rules for using Mixin in NFactory Minecraft projects.
@@ -61,7 +60,7 @@ MixinExtras should be used to improve injection precision, compatibility, and re
 - MUST follow the standard NFactory Java naming conventions.
 - MUST name Mixin classes after their target classes, using the `<TargetClass>Mixin` suffix.
 - SHOULD add a descriptive purpose when multiple Mixins target the same class.
-- MUST prefix Mixin-injected methods and fields with the mod ID to reduce naming conflicts.
+- Mixin-injected methods and fields MUST follow the mod ID prefix convention defined in [Java Naming](../java/naming.md).
 - MUST use `@Unique` for newly introduced fields and methods unless they intentionally implement or override a target interface member or another documented exception applies.
 - SHOULD use descriptive names that identify each member's purpose.
 - SHOULD avoid generic names that may collide with other injected members.
@@ -103,9 +102,9 @@ public abstract class LootPoolMixin {
 - MUST NOT use `@Overwrite` unless no other technically viable approach exists due to structural limitations.
 - Convenience, implementation simplicity, or readability alone are never sufficient justification for using `@Overwrite`.
 - Any exception must include a clear explanation of why alternative approaches are impossible.
-- Preserve the original method contract unless a behavior change is explicitly intended.
-- Consider compatibility with other Mixins and mods that may modify or overwrite the same method.
-- Keep overwritten implementations as close to the original behavior as possible, except for the changes required by the feature.
+- MUST preserve the original method contract unless a behavior change is explicitly intended.
+- SHOULD consider compatibility with other Mixins and mods that may modify or overwrite the same method.
+- SHOULD keep overwritten implementations as close to the original behavior as possible, except for the changes required by the feature.
 
 ## 10. Compatibility and Conflicts
 
