@@ -115,7 +115,7 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - Respect the distinction between logical client and logical server execution.
 - Avoid introducing error handling that hides an incorrect lifecycle or side-loading design.
 
-### Networking and Thread Safety
+## 12. Networking and Thread Safety
 
 - MUST treat all data received from network packets as untrusted input.
 - MUST validate packet data on the receiving side before using it.
@@ -134,7 +134,7 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - SHOULD avoid sharing mutable data between threads without appropriate
   synchronization.
 
-## 12. Performance Considerations
+## 13. Performance Considerations
 
 - SHOULD avoid unnecessary work in frequently executed code paths.
 - SHOULD consider the execution frequency of tick handlers, event listeners, and rendering operations.
@@ -143,7 +143,7 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - SHOULD NOT introduce caching or complex optimization mechanisms without a demonstrated need.
 - SHOULD consider both client and dedicated server performance.
 
-## 13. External Integrations
+## 14. External Integrations
 
 - SHOULD keep optional mod integrations separate from core functionality.
 - MUST check whether an optional dependency is available before accessing its classes or APIs.
@@ -151,7 +151,7 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - SHOULD avoid coupling core functionality to optional integrations.
 - SHOULD keep compatibility workarounds documented and isolated where practical.
 
-## 14. Architectural Changes
+## 15. Architectural Changes
 
 - SHOULD inspect existing dependencies and initialization flows before changing architecture.
 - SHOULD avoid broad architectural changes when a localized solution is sufficient.
