@@ -17,6 +17,7 @@ build configuration and project metadata, including:
 - Java version
 - Mod loader and its version
 - Mapping set
+- Nullability annotation system
 
 Mojang official mappings are the default for code examples and API references
 unless otherwise stated.
