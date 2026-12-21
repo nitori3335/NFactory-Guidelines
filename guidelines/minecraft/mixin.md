@@ -1,13 +1,14 @@
+
 # Minecraft Mixin Guidelines
 
 This document defines rules for using Mixin in NFactory Minecraft projects.
 
 ## 1. Core Principles
 
-- MUST NOT use Mixin when the required behavior can be achieved appropriately through existing Minecraft, mod-loader, or mod APIs.
-- SHOULD prefer public APIs, events, extension points, and registries over Mixin whenever they provide a suitable solution.
+- SHOULD treat Mixin as a last resort and avoid using it when existing APIs provide an appropriate solution.
+- SHOULD respect the existing behavior and design of Minecraft, the mod loader, and other mods.
 - SHOULD keep Mixin modifications as small and localized as possible.
-- SHOULD NOT modify behavior unrelated to the intended functionality.
+- MUST NOT modify behavior beyond what is necessary to achieve the intended functionality.
 - SHOULD prefer maintainable and compatibility-conscious implementations over shortcuts.
 - MUST NOT introduce Mixin solely for convenience.
 
