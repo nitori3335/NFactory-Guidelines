@@ -1,3 +1,4 @@
+
 # Java Logging Guidelines
 
 This document defines logging policies for NFactory Java projects.
