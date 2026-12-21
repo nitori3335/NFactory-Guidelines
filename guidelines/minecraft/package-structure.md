@@ -1,4 +1,3 @@
-
 # Minecraft Mod Package Structure Guidelines
 
 This document defines package organization principles for NFactory
@@ -90,7 +89,7 @@ Do not treat responsibility separation, class separation, and package separation
 - Mixin classes MUST be placed under the `mixin` package.
 - Client-only classes other than Mixin classes MUST be placed under the `client` package.
 - Client-only Mixin classes MAY be placed under the `mixin/client` package.
-- Common code MUST NOT directly reference client-only classes.
+- Client/server class separation MUST follow the rules defined in [Mod Architecture](mod-architecture.md#7-client-and-server-separation).
 - Mixin packages MAY be subdivided by target area or execution side when doing so improves clarity and maintainability.
 - Avoid unnecessary package nesting solely for organizational consistency.
 
