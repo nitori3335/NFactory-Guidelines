@@ -160,18 +160,4 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - Verify affected functionality after significant architectural changes.
 - Document important architectural decisions and non-obvious constraints.
 
-## 15. Design Review
-
-When reviewing a mod architecture, consider:
-
-- Are responsibilities clearly separated?
-- Is the main mod class limited to initialization and coordination?
-- Are registration and lifecycle operations handled consistently?
-- Are dependencies explicit and necessary?
-- Is client/server separation safe?
-- Are existing Minecraft systems being used appropriately?
-- Are optional integrations isolated?
-- Are external inputs validated at appropriate boundaries?
-- Is the architecture more complex than the requirements justify?
-
 An architecture is acceptable when it makes the mod predictable, understandable, and maintainable without introducing unnecessary complexity.
