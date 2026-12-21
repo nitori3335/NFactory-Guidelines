@@ -100,19 +100,15 @@ process(input);
 
 ## 9. Exception Handling
 
-- Do not silently ignore exceptions.
-- Catch exceptions only when the current layer can handle them meaningfully.
-- Avoid catching overly broad exception types without a specific reason.
-- Preserve the original exception when wrapping or rethrowing it.
-- Do not use exceptions for ordinary control flow.
+Follow the rules defined in [Error Handling](error-handling.md).
+
+This document focuses on general code structure and readability. Exception-handling policies are maintained in the dedicated guideline to avoid duplication.
 
 ## 10. Logging
 
-- Use appropriate log levels.
-- Avoid logging the same failure repeatedly at multiple layers without adding useful context.
-- Include enough information to identify the source and circumstances of a problem.
-- Do not leave temporary debugging logs in production code.
-- Avoid excessive logging inside frequently executed operations.
+Follow the rules defined in [Logging](logging.md).
+
+Logging policies, including log levels, output destinations, and diagnostic information, are maintained in the dedicated guideline.
 
 ## 11. Refactoring
 
