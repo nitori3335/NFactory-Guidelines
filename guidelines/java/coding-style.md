@@ -49,7 +49,7 @@ if (isEnabled) process();
 
 - SHOULD avoid excessive nesting that makes code difficult to read.
 - SHOULD reduce excessive nesting by extracting methods, introducing helper methods, or using intermediate variables where appropriate.
-- MAY retain deep nesting when it is imposed by Minecraft or Forge APIs, or when restructuring would reduce clarity.
+- MAY retain deep nesting when it is imposed by Minecraft or mod-loader APIs, or when restructuring would reduce clarity.
 - MUST NOT manually alter indentation solely to reduce visual indentation depth when doing so conflicts with the project's formatter configuration.
 
 ### Import Organization
