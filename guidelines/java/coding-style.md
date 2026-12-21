@@ -13,14 +13,14 @@ This document defines general coding style guidelines for NFactory Java projects
 
 ## 2. Formatting
 
-- MUST use four spaces for indentation.
-- MUST NOT use tab characters for indentation.
+- MUST follow the formatting configuration established by the project.
+- MUST use four spaces for indentation when no project-specific indentation configuration exists.
+- MUST NOT use tab characters for indentation when no project-specific indentation configuration exists.
 - MUST use braces for control structures, even when the body contains only one statement.
 - MUST keep one statement per line.
 - SHOULD keep lines within 120 characters.
 - SHOULD separate logically distinct sections with blank lines.
 - SHOULD avoid unnecessary blank lines and excessive vertical spacing.
-- MUST follow the formatting configuration established by the project.
 - SHOULD use IntelliJ IDEA's default formatting settings when no project-specific configuration exists.
 - MAY deviate from NFactory formatting conventions when doing so improves consistency or readability.
 - MUST NOT reformat external code solely to enforce NFactory formatting conventions when doing so would reduce readability or consistency.
