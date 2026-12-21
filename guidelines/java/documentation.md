@@ -94,18 +94,37 @@ Use `TODO` for known work that has not yet been completed.
 
 Use `FIXME` for known problems that require correction.
 
-- Describe the remaining work or problem clearly.
-- Include relevant context when the reason is not obvious.
-- Avoid vague notes such as `TODO: fix this`.
-- Remove the marker when the work is completed.
-- Do not use TODO comments as a substitute for documenting current behavior.
+- MUST describe the remaining work or problem clearly.
+- MUST include relevant context when the reason is not obvious.
+- MUST NOT use vague notes such as `TODO: fix this`.
+- SHOULD reference an issue when the work is tracked externally.
+- SHOULD identify a responsible developer when ownership is known.
+- MUST remove the marker when the work is completed.
+- MUST NOT use TODO comments as a substitute for documenting current behavior.
+
+Example:
+
+```java
+// TODO(#123): Replace this fallback after the registry migration.
 
 ## 8. Configuration and User-Facing Documentation
 
 - Document configuration options, their defaults, and valid ranges.
 - Explain the effects of changing configuration values.
 - Document important dependencies and compatibility requirements.
-- Keep user-facing documentation separate from internal implementation notes when their audiences differ.
+- Keep user-facing documentation separate from internal implementation notes
+  when their audiences differ.
+
+### Language Conventions
+
+- MUST write source code comments and JavaDoc in English.
+- SHOULD write technical documentation, including README files, in English.
+- SHOULD write commit messages and pull request descriptions in English.
+- User-facing text, including localization resources, MUST use the language
+  appropriate to its intended audience.
+- Localization resources MUST NOT be restricted to English when the project
+  supports additional languages.
+- Keep language conventions consistent within each documentation category.
 
 ## 9. Documentation Maintenance
 
