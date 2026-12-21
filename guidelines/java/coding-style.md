@@ -62,22 +62,22 @@ if (isEnabled) process();
 
 ## 3. Methods
 
-- Each method should have a clear and understandable responsibility.
-- Avoid methods that perform several unrelated operations.
-- Extract complex logic into separate methods when doing so improves readability.
-- Do not split simple logic into excessive numbers of trivial methods.
-- Keep method parameters limited to the information actually required.
-- Avoid methods with excessive numbers of parameters. Consider a dedicated parameter object when the parameters represent a cohesive set of data.
+- SHOULD give each method a clear and understandable responsibility.
+- SHOULD NOT make methods perform several unrelated operations.
+- SHOULD extract complex logic into separate methods when doing so improves readability.
+- SHOULD NOT split simple logic into excessive numbers of trivial methods.
+- SHOULD keep method parameters limited to the information actually required.
+- SHOULD avoid excessive numbers of parameters. Consider a dedicated parameter object when the parameters represent a cohesive set of data.
 
 Method extraction should clarify the code, not merely reduce line count.
 
 ## 4. Conditional Statements
 
-- Prefer clear conditions over compact but difficult-to-read expressions.
-- Use early returns when they reduce nesting and make the main execution path easier to follow.
-- Avoid deeply nested conditional statements.
-- Extract complicated conditions into well-named methods or boolean variables when appropriate.
-- Do not introduce unnecessary boolean variables for simple conditions.
+- SHOULD prefer clear conditions over compact but difficult-to-read expressions.
+- SHOULD use early returns when they reduce nesting and make the main execution path easier to follow.
+- SHOULD avoid deeply nested conditional statements.
+- SHOULD extract complicated conditions into well-named methods or boolean variables when appropriate.
+- SHOULD NOT introduce unnecessary boolean variables for simple conditions.
 
 Example:
 
@@ -91,38 +91,38 @@ process(input);
 
 ## 5. Loops and Iteration
 
-- Choose iteration methods based on readability and behavior.
-- Use enhanced `for` loops when they clearly express the intended operation.
-- Use streams when they make data transformation or aggregation easier to understand.
-- Avoid streams that contain deeply nested lambdas or complicated side effects.
-- Do not use streams merely to replace ordinary loops.
-- Avoid unnecessary intermediate collections and repeated traversal.
+- SHOULD choose iteration methods based on readability and behavior.
+- SHOULD use enhanced `for` loops when they clearly express the intended operation.
+- SHOULD use streams when they make data transformation or aggregation easier to understand.
+- SHOULD NOT use streams that contain deeply nested lambdas or complicated side effects.
+- SHOULD NOT use streams merely to replace ordinary loops.
+- SHOULD avoid unnecessary intermediate collections and repeated traversal.
 
 ## 6. Variables and Scope
 
-- Declare variables as close as reasonably possible to their first use.
-- Keep variable scope as narrow as practical.
-- Prefer immutable variables where possible.
-- Use `final` when it meaningfully communicates that a value will not be reassigned.
-- Avoid reusing variables for unrelated purposes.
-- Avoid temporary variables that obscure rather than clarify the logic.
+- SHOULD declare variables as close as reasonably possible to their first use.
+- SHOULD keep variable scope as narrow as practical.
+- SHOULD prefer immutable variables where possible.
+- SHOULD use `final` when it meaningfully communicates that a value will not be reassigned.
+- SHOULD NOT reuse variables for unrelated purposes.
+- SHOULD NOT introduce temporary variables that obscure rather than clarify the logic.
 
 ## 7. Object-Oriented Design
 
-- Keep classes focused on a clear responsibility.
-- Prefer composition over inheritance when inheritance does not represent a genuine "is-a" relationship.
-- Avoid unnecessary inheritance hierarchies.
-- Do not create interfaces solely for the possibility of future implementations.
-- Introduce abstractions when they solve an actual design problem or provide a meaningful boundary.
-- Avoid exposing internal implementation details unnecessarily.
+- SHOULD keep classes focused on a clear responsibility.
+- SHOULD prefer composition over inheritance when inheritance does not represent a genuine "is-a" relationship.
+- SHOULD NOT introduce unnecessary inheritance hierarchies.
+- SHOULD NOT create interfaces solely for the possibility of future implementations.
+- SHOULD introduce abstractions when they solve an actual design problem or provide a meaningful boundary.
+- SHOULD NOT expose internal implementation details unnecessarily.
 
 ## 8. Collections and Data Handling
 
-- Choose collection types according to their intended behavior.
-- Prefer interfaces such as `List`, `Set`, and `Map` for field and parameter declarations when the concrete implementation is not important.
-- Avoid unnecessary copying of collections.
-- Consider mutability and ownership when passing collections between classes.
-- Do not expose mutable internal collections without a clear reason.
+- SHOULD choose collection types according to their intended behavior.
+- SHOULD prefer interfaces such as `List`, `Set`, and `Map` for field and parameter declarations when the concrete implementation is not important.
+- SHOULD avoid unnecessary copying of collections.
+- SHOULD consider mutability and ownership when passing collections between classes.
+- SHOULD NOT expose mutable internal collections without a clear reason.
 
 ## 9. Exception Handling
 
@@ -138,12 +138,12 @@ Logging policies, including log levels, output destinations, and diagnostic info
 
 ## 11. Refactoring
 
-- Preserve existing behavior unless behavior changes are explicitly intended.
-- Avoid combining unrelated refactoring with functional changes.
-- Make changes in manageable steps.
-- Remove obsolete code only after confirming that it is no longer needed.
-- Do not introduce abstractions or dependencies without a concrete benefit.
-- Verify affected functionality after significant changes.
+- MUST preserve existing behavior unless behavior changes are explicitly intended.
+- SHOULD avoid combining unrelated refactoring with functional changes.
+- SHOULD make changes in manageable steps.
+- MUST NOT remove obsolete code without first confirming that it is no longer needed.
+- SHOULD NOT introduce abstractions or dependencies without a concrete benefit.
+- SHOULD verify affected functionality after significant changes.
 
 ## 12. Java Language Features
 
