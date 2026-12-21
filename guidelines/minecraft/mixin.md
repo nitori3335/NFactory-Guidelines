@@ -187,5 +187,6 @@ When reviewing a Mixin, consider:
 - Does the injected logic introduce unnecessary overhead?
 - Are client/server loading constraints respected?
 - Is the reason for the Mixin documented?
+- Is `@Overwrite` used? If so, is the absence of any technically viable alternative demonstrated?
 
 A Mixin is acceptable when it provides necessary functionality with the smallest practical impact on the target system.
