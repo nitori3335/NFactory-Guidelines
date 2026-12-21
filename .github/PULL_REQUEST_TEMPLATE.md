@@ -35,7 +35,7 @@ Describe the purpose and scope of this change.
 
 - [ ] Mixin is necessary and no suitable existing API is available.
 - [ ] The injection point is as narrow as practical.
-- [ ] Newly introduced members follow naming conventions and use `@Unique`.
+- [ ] Newly introduced members follow naming conventions and use `@Unique` where required.
 - [ ] Compatibility with other Mixins and mods has been considered.
 - [ ] `@Overwrite` is not used, or its exceptional necessity is demonstrated.
 - [ ] Client/server loading constraints are respected.
