@@ -63,9 +63,7 @@ Additional rules:
 ### Temporary Debug Logging
 
 - MAY temporarily introduce high-frequency debug logs when necessary for investigating complex behavior.
-- MUST limit temporary debug output to 100 lines per investigation.
 - MUST remove temporary debug logs after the investigation is complete.
-- SHOULD prefer targeted logging over repeated or broad output.
 
 ## 5. Error Context
 
