@@ -1,27 +1,26 @@
-
 # Minecraft Mod Architecture Guidelines
 
 This document defines architectural principles for Minecraft mods developed under NFactory.
 
 ## 1. Core Principles
 
-- Keep the overall architecture simple, consistent, and maintainable.
-- Separate responsibilities between components and systems.
-- Prefer explicit dependencies and clear execution flows.
-- Avoid unnecessary abstractions, indirection, and complexity.
-- Follow established NFactory conventions across projects.
-- Do not introduce architectural patterns solely for hypothetical future requirements.
-- Prefer solutions supported by Minecraft or the mod loader before implementing custom infrastructure.
+- SHOULD keep the overall architecture simple, consistent, and maintainable.
+- SHOULD separate responsibilities between components and systems.
+- SHOULD prefer explicit dependencies and clear execution flows.
+- SHOULD avoid unnecessary abstractions, indirection, and complexity.
+- SHOULD follow established NFactory conventions across projects.
+- SHOULD NOT introduce architectural patterns solely for hypothetical future requirements.
+- SHOULD prefer solutions supported by Minecraft or the mod loader before implementing custom infrastructure.
 
 ## 2. Main Mod Class
 
-- Keep the main mod class focused on initialization and high-level coordination.
-- Do not place feature implementations or unrelated business logic in the main mod class.
-- Delegate registration and initialization tasks to their respective components.
-- Avoid turning the main mod class into a general-purpose access point for unrelated functionality.
-- Do not use the main mod class as a container for arbitrary static fields and methods.
+- SHOULD keep the main mod class focused on initialization and high-level coordination.
+- SHOULD NOT place feature implementations or unrelated business logic in the main mod class.
+- SHOULD delegate registration and initialization tasks to their respective components.
+- SHOULD avoid turning the main mod class into a general-purpose access point for unrelated functionality.
+- SHOULD NOT use the main mod class as a container for arbitrary static fields and methods.
 - Static constants required for mod identification or integration, such as `MOD_ID`, are acceptable.
-- Avoid mutable global state and unrelated static utility methods.
+- SHOULD avoid mutable global state and unrelated static utility methods.
 
 ## 3. Initialization and Lifecycle
 
@@ -108,13 +107,13 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 
 ### Minecraft Runtime Considerations
 
-- Follow the contracts and lifecycle requirements of Minecraft and the mod loader.
-- Do not suppress registry, resource-loading, networking, or lifecycle failures without an appropriate recovery strategy.
-- Handle invalid configuration and persistent data safely.
-- Validate data received from external sources, including configuration files, NBT, and network packets.
-- Keep internal diagnostics separate from player-facing messages.
-- Respect the distinction between logical client and logical server execution.
-- Avoid introducing error handling that hides an incorrect lifecycle or side-loading design.
+- MUST follow the contracts and lifecycle requirements of Minecraft and the mod loader.
+- MUST NOT suppress registry, resource-loading, networking, or lifecycle failures without an appropriate recovery strategy.
+- MUST handle configuration and persistent data safely.
+- External input validation MUST follow the rules defined in [Java Error Handling](../java/error-handling.md#4-external-input-validation).
+- SHOULD keep internal diagnostics separate from player-facing messages.
+- SHOULD respect the distinction between logical client and logical server execution.
+- SHOULD NOT introduce error handling that hides an incorrect lifecycle or side-loading design.
 
 ## 12. Networking and Thread Safety
 
