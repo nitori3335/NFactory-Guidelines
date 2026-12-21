@@ -8,6 +8,9 @@ This document defines the naming conventions used across NFactory Java projects.
 - Avoid unnecessary abbreviations.
 - Use consistent terminology for the same concept throughout a project.
 - Prefer clarity over brevity.
+- Prioritize accurately expressing meaning and responsibility over keeping names short.
+- Avoid abbreviations or shortened forms whose meaning cannot be understood from the project context.
+- Names should communicate their meaning without relying on surrounding comments for clarification.
 
 ## 2. Naming Styles
 
@@ -15,37 +18,51 @@ This document defines the naming conventions used across NFactory Java projects.
 |---|---|---|
 | Package | `lowercase` | `loot.modifier` |
 | Class | `UpperCamelCase` | `LootContextResolver` |
+| Record | `UpperCamelCase` | `LootContext` |
 | Interface | `UpperCamelCase` | `HateContainer` |
 | Enum | `UpperCamelCase` | `LootType` |
 | Method | `lowerCamelCase` | `getLootLevel()` |
 | Local variable | `lowerCamelCase` | `lootLevel` |
 | Field | `lowerCamelCase` | `maxLevel` |
+| Record component | `lowerCamelCase` | `registryKey` |
 | Constant | `UPPER_SNAKE_CASE` | `MAX_LEVEL` |
 | Enum constant | `UPPER_SNAKE_CASE` | `FISH_HATER` |
 | Type parameter | Single uppercase letter for conventional generic roles; descriptive `UpperCamelCase` for domain-specific roles | `T`, `E`, `K`, `V`, `LootEntry` |
 
+Use `UPPER_SNAKE_CASE` for constants, typically `static final` fields.
+
+Fields that are only `final` but are not constants must use `lowerCamelCase`.
+
+For example:
+
+```java
+private static final int MAX_LEVEL = 255;
+private static final Logger LOGGER = ...;
+
+private final ResourceLocation registryKey;
+```
+
 ## 3. Acronyms and Abbreviations
 
-Treat acronyms as ordinary words rather than writing them entirely in uppercase.
+Acronyms conventionally written in uppercase should retain their uppercase spelling in identifiers.
 
-| Avoid | Preferred |
-|---|---|
-| `JSONData` | `JsonData` |
-| `NBTTag` | `NbtTag` |
-| `APIHandler` | `ApiHandler` |
-| `URLPath` | `UrlPath` |
+Examples:
+
+| Element | `UpperCamelCase` | `lowerCamelCase` |
+|---|---|---|
+| NBT | `NBTTag` | `nbtTag` |
+| JSON | `JSONData` | `jsonData` |
+| API | `APIHandler` | `apiHandler` |
+| URL | `URLPath` | `urlPath` |
+| UUID | `UUIDResolver` | `uuidResolver` |
+
+Use established acronym spellings consistently throughout the project.
+
+When multiple acronyms or words are combined and readability becomes unclear, prioritize clear word boundaries and readability.
 
 Names required by external APIs must preserve their original spelling. This includes overridden methods, implemented interface methods, and Mixin members that must match target members.
 
-For example, an overridden Minecraft method named `getUUID()` must remain `getUUID()`, even though NFactory's naming convention would otherwise prefer `getUuid()`.
-
-The same naming style applies to variables and methods:
-
-- `jsonData`
-- `nbtTag`
-- `apiHandler`
-- `urlPath`
-- `uuid`
+For example, an overridden Minecraft method named `getUUID()` must remain `getUUID()`.
 
 ## 4. Method Naming
 
@@ -61,13 +78,16 @@ Use method prefixes according to their purpose.
 | `create` | Create an instance or object | `createModifier()` |
 | `calculate` | Perform a calculation | `calculateDamage()` |
 
-Avoid using `process` as a generic method prefix when a more precise verb describes the operation. Use it only when processing itself is the clearest description of the method's responsibility.
-
-Choose method names that describe the operation and its intent, rather than its implementation details.
+- Boolean-returning methods should use prefixes such as `is`, `has`, or `can` whenever appropriate.
+- Methods that perform side effects should avoid names such as `get` that imply retrieval without modification.
+- Method names should describe the operation and, whenever possible, its intent.
+- Avoid using `process` as a generic method prefix when a more precise verb describes the operation. Use it only when processing itself is the clearest description of the method's responsibility.
 
 ## 5. Mixin Naming Exceptions
 
 Mixin-injected methods and fields should use the mod ID as a prefix to reduce naming conflicts.
+
+The mod ID prefix must remain lowercase.
 
 Example:
 
@@ -77,6 +97,8 @@ crazyenchant$setHate(int hate)
 ```
 
 This convention is an exception to the normal method and field naming rules.
+
+Names that must match target members, such as `@Shadow` members and other Mixin members subject to target-name requirements, must preserve the target's original spelling.
 
 ## 6. Avoid Ambiguous Names
 
@@ -93,8 +115,40 @@ Examples of names to reconsider:
 
 These names are not universally prohibited, but should be replaced when they fail to communicate the actual responsibility or meaning.
 
+Additional guidelines:
+
+- Short names are acceptable when their meaning is clear from context.
+- Established project abbreviations may be used consistently.
+- Prefer temporary variable names that communicate the value's purpose or the operation being performed.
+- Include units, targets, or other relevant context in names when necessary to avoid ambiguity.
+
+For example:
+
+```java
+int time;          // Unit is unclear
+int timeoutTicks;  // Unit is explicit
+
+int value;         // Meaning is unclear
+int maxLevel;      // Purpose is explicit
+```
+
 ## 7. Refactoring Existing Code
 
-When modifying existing code, do not perform purely mechanical renaming.
+When modifying existing code, do not perform purely mechanical renaming by default.
 
-Check the meaning, responsibility, and usage of each identifier before changing it. Preserve established terminology where consistency is more important than stylistic preference.
+Check the meaning, responsibility, and usage of each identifier before changing it.
+
+- Preserve established terminology where consistency is more important than stylistic preference.
+- Check references and external dependencies before renaming identifiers.
+- Do not treat persistent or externally referenced identifiers, such as Registry IDs, ResourceLocations, NBT keys, Config keys, and Network IDs, as ordinary Java identifiers.
+- When renaming such identifiers could break compatibility with existing data or external integrations, evaluate the impact and consider migration procedures where necessary.
+
+### Initial Naming Standardization Exception
+
+During the initial standardization of existing NFactory projects to comply with these naming conventions, large-scale and mechanical renaming is permitted.
+
+This exception applies only to the initial standardization effort.
+
+Even during this process, compatibility-sensitive identifiers such as Registry IDs, ResourceLocations, NBT keys, Config keys, and Network IDs must be evaluated separately to avoid unintended compatibility breaks.
+
+After the initial standardization is complete, the normal refactoring rules apply.
