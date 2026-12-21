@@ -106,6 +106,7 @@ Example:
 
 ```java
 // TODO(#123): Replace this fallback after the registry migration.
+```
 
 ## 8. Configuration and User-Facing Documentation
 
