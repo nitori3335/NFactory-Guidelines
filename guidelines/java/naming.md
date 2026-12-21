@@ -4,15 +4,16 @@ This document defines the naming conventions used across NFactory Java projects.
 
 ## 1. General Rules
 
-- Use descriptive names that clearly communicate their purpose.
-- Avoid unnecessary abbreviations.
-- Use consistent terminology for the same concept throughout a project.
-- Prefer clarity over brevity.
-- Prioritize accurately expressing meaning and responsibility over keeping names short.
-- Avoid abbreviations or shortened forms whose meaning cannot be understood from the project context.
-- Names should communicate their meaning without relying on surrounding comments for clarification.
+- MUST use descriptive names that clearly communicate their purpose.
+- SHOULD NOT use unnecessary abbreviations.
+- MUST use consistent terminology for the same concept throughout a project.
+- SHOULD prioritize clarity over brevity.
+- MUST NOT use abbreviations or shortened forms whose meaning cannot be understood from the project context.
+- SHOULD ensure that names communicate their meaning without relying on surrounding comments for clarification.
 
 ## 2. Naming Styles
+
+- MUST follow the naming conventions defined in the table below.
 
 | Element | Convention | Example |
 |---|---|---|
@@ -44,7 +45,10 @@ private final ResourceLocation registryKey;
 
 ## 3. Acronyms and Abbreviations
 
-Acronyms conventionally written in uppercase should retain their uppercase spelling in identifiers.
+- MUST retain the uppercase spelling of acronyms conventionally written in uppercase.
+- MUST use established acronym spellings consistently throughout the project.
+- SHOULD prioritize clear word boundaries and readability when multiple acronyms or words are combined.
+- MUST preserve the original spelling of names required by external APIs.
 
 Examples:
 
@@ -78,16 +82,16 @@ Use method prefixes according to their purpose.
 | `create` | Create an instance or object | `createModifier()` |
 | `calculate` | Perform a calculation | `calculateDamage()` |
 
-- Boolean-returning methods should use prefixes such as `is`, `has`, or `can` whenever appropriate.
-- Methods that perform side effects should avoid names such as `get` that imply retrieval without modification.
-- Method names should describe the operation and, whenever possible, its intent.
-- Avoid using `process` as a generic method prefix when a more precise verb describes the operation. Use it only when processing itself is the clearest description of the method's responsibility.
+- SHOULD use method prefixes according to their purpose.
+- SHOULD use prefixes such as `is`, `has`, or `can` for boolean-returning methods whenever appropriate.
+- SHOULD NOT use names such as `get` for methods that perform side effects.
+- SHOULD use method names that describe the operation and, whenever possible, its intent.
+- SHOULD NOT use `process` as a generic method prefix when a more precise verb describes the operation. Use it only when processing itself is the clearest description of the method's responsibility.
 
 ## 5. Mixin Naming Exceptions
 
-Mixin-injected methods and fields should use the mod ID as a prefix to reduce naming conflicts.
-
-The mod ID prefix must remain lowercase.
+- MUST prefix Mixin-injected methods and fields with the lowercase mod ID.
+- MUST keep the mod ID prefix lowercase.
 
 Example:
 
