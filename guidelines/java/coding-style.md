@@ -1,3 +1,4 @@
+
 # Java Coding Style
 
 This document defines general coding style guidelines for NFactory Java projects.
