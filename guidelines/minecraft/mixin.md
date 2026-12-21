@@ -74,7 +74,7 @@ public abstract class LootPoolMixin {
     private int crazyenchant$cachedLevel;
 
     @Unique
-    private void crazyenchant$processLoot() {
+    private void crazyenchant$updateCachedLevel() {
         // Implementation
     }
 }
