@@ -21,13 +21,15 @@ This document defines general coding style guidelines for NFactory Java projects
 - SHOULD separate logically distinct sections with blank lines.
 - SHOULD avoid unnecessary blank lines and excessive vertical spacing.
 - MUST follow the formatting configuration established by the project.
-- MUST keep `.editorconfig` and formatter configuration consistent with this document.
+- SHOULD use IntelliJ IDEA's default formatting settings when no project-specific configuration exists.
+- MAY deviate from NFactory formatting conventions when doing so improves consistency or readability.
+- MUST NOT reformat external code solely to enforce NFactory formatting conventions when doing so would reduce readability or consistency.
 
-The project may use Spotless or another formatter to enforce its formatting rules.
-The choice of formatter is project-specific.
+The project may use Spotless or another formatter to enforce its formatting rules. The choice of formatter is project-specific.
 
-When formatting rules conflict, the project's committed formatter configuration
-and `.editorconfig` take precedence over individual IDE defaults.
+When formatting rules conflict, the project's committed formatter configuration and `.editorconfig` take precedence over individual IDE defaults.
+
+Existing formatting conventions in external code, including code written to integrate with other mods, SHOULD be respected when applying formatting changes.
 
 Example:
 
@@ -43,112 +45,21 @@ Avoid:
 if (isEnabled) process();
 ```
 
+### Indentation Depth
+
+- SHOULD avoid excessive nesting that makes code difficult to read.
+- SHOULD reduce excessive nesting by extracting methods, introducing helper methods, or using intermediate variables where appropriate.
+- MAY retain deep nesting when it is imposed by Minecraft or Forge APIs, or when restructuring would reduce clarity.
+- MUST NOT manually alter indentation solely to reduce visual indentation depth when doing so conflicts with the project's formatter configuration.
+
 ### Import Organization
 
-- MUST NOT use wildcard imports.
-- SHOULD group imports into the following categories:
-  1. Java standard library
-  2. Third-party libraries
-  3. Minecraft and mod-loader APIs
-  4. Project-local classes
-- SHOULD sort imports alphabetically within each group.
-- MUST separate static imports from regular imports.
-- MUST remove unused imports.
+- MUST follow the import organization settings defined by the project's IDE or formatter configuration.
+- SHOULD use IntelliJ IDEA's default import organization settings when no project-specific configuration exists.
+- MUST remove all unused imports.
+- MUST NOT use wildcard imports unless the number of imports becomes excessive and wildcard imports provide a clear readability or maintainability benefit.
+- MAY organize imports manually when necessary, but SHOULD preserve consistency with the project's existing conventions.
 
 ## 3. Methods
 
-- Each method should have a clear and understandable responsibility.
-- Avoid methods that perform several unrelated operations.
-- Extract complex logic into separate methods when doing so improves readability.
-- Do not split simple logic into excessive numbers of trivial methods.
-- Keep method parameters limited to the information actually required.
-- Avoid methods with excessive numbers of parameters. Consider a dedicated parameter object when the parameters represent a cohesive set of data.
-
-Method extraction should clarify the code, not merely reduce line count.
-
-## 4. Conditional Statements
-
-- Prefer clear conditions over compact but difficult-to-read expressions.
-- Use early returns when they reduce nesting and make the main execution path easier to follow.
-- Avoid deeply nested conditional statements.
-- Extract complicated conditions into well-named methods or boolean variables when appropriate.
-- Do not introduce unnecessary boolean variables for simple conditions.
-
-Example:
-
-```java
-if (!isValid(input)) {
-    return;
-}
-
-process(input);
-```
-
-## 5. Loops and Iteration
-
-- Choose iteration methods based on readability and behavior.
-- Use enhanced `for` loops when they clearly express the intended operation.
-- Use streams when they make data transformation or aggregation easier to understand.
-- Avoid streams that contain deeply nested lambdas or complicated side effects.
-- Do not use streams merely to replace ordinary loops.
-- Avoid unnecessary intermediate collections and repeated traversal.
-
-## 6. Variables and Scope
-
-- Declare variables as close as reasonably possible to their first use.
-- Keep variable scope as narrow as practical.
-- Prefer immutable variables where possible.
-- Use `final` when it meaningfully communicates that a value will not be reassigned.
-- Avoid reusing variables for unrelated purposes.
-- Avoid temporary variables that obscure rather than clarify the logic.
-
-## 7. Object-Oriented Design
-
-- Keep classes focused on a clear responsibility.
-- Prefer composition over inheritance when inheritance does not represent a genuine "is-a" relationship.
-- Avoid unnecessary inheritance hierarchies.
-- Do not create interfaces solely for the possibility of future implementations.
-- Introduce abstractions when they solve an actual design problem or provide a meaningful boundary.
-- Avoid exposing internal implementation details unnecessarily.
-
-## 8. Collections and Data Handling
-
-- Choose collection types according to their intended behavior.
-- Prefer interfaces such as `List`, `Set`, and `Map` for field and parameter declarations when the concrete implementation is not important.
-- Avoid unnecessary copying of collections.
-- Consider mutability and ownership when passing collections between classes.
-- Do not expose mutable internal collections without a clear reason.
-
-## 9. Exception Handling
-
-Follow the rules defined in [Error Handling](error-handling.md).
-
-This document focuses on general code structure and readability. Exception-handling policies are maintained in the dedicated guideline to avoid duplication.
-
-## 10. Logging
-
-Follow the rules defined in [Logging](logging.md).
-
-Logging policies, including log levels, output destinations, and diagnostic information, are maintained in the dedicated guideline.
-
-## 11. Refactoring
-
-- Preserve existing behavior unless behavior changes are explicitly intended.
-- Avoid combining unrelated refactoring with functional changes.
-- Make changes in manageable steps.
-- Remove obsolete code only after confirming that it is no longer needed.
-- Do not introduce abstractions or dependencies without a concrete benefit.
-- Verify affected functionality after significant changes.
-
-## 12. Java Language Features
-
-- MUST use only language features supported by the Java version configured
-  for the target project.
-- MUST NOT assume that a feature is available merely because it exists in
-  a newer Java release.
-- SHOULD use `record` for immutable data carriers when its semantics fit
-  the intended design.
-- MAY use `var` when the initializer makes the variable's type immediately
-  clear.
-- SHOULD use explicit types when `var` would make the code harder to understand.
-- MUST NOT use `var` merely to shorten declarations.
+-
