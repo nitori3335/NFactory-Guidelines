@@ -84,12 +84,9 @@ try {
 
 ## 9. Logging and Reporting
 
-- Log an exception when the current layer is responsible for handling or reporting the failure.
-- Avoid logging the same exception repeatedly at multiple layers.
-- Include relevant context without exposing sensitive information.
-- Preserve stack traces when they are necessary for diagnosis.
-- Do not log an exception and then silently continue as though the operation succeeded.
-- Use appropriate logging levels according to the severity and expected impact of the failure.
+Follow the rules defined in [Logging](logging.md).
+
+Exception handling and logging are related but separate responsibilities. This document defines how errors are handled; the logging guideline defines how diagnostic information is recorded.
 
 ## 10. Error Handling in Asynchronous Operations
 
@@ -99,17 +96,7 @@ try {
 - Avoid blocking operations solely to retrieve an exception unless synchronization is required.
 - Define how failed asynchronous operations are reported to their callers or users.
 
-## 11. Minecraft and Mod-Specific Considerations
-
-- Follow Minecraft and Forge API contracts when handling their exceptions and failure states.
-- Do not suppress exceptions from registries, resource loading, networking, or lifecycle operations without a justified recovery strategy.
-- Avoid allowing invalid configuration or persistent data to cause uncontrolled failures.
-- Validate data loaded from external sources, including configuration files, NBT, and network packets.
-- Keep client-facing error reporting separate from internal diagnostic logging.
-- Do not assume that an operation executed on the logical client is also valid on the logical server, or vice versa.
-- Avoid introducing exception handling that hides an incorrect lifecycle or side-loading design.
-
-## 12. Testing and Maintenance
+## 11. Testing and Maintenance
 
 - Test expected failure conditions in addition to successful execution.
 - Verify that exceptions are propagated, handled, or reported as intended.
@@ -118,7 +105,7 @@ try {
 - Remove obsolete exception handling when the underlying failure conditions change.
 - Update error messages and documentation when behavior changes.
 
-## 13. Design Review
+## 12. Design Review
 
 When reviewing error handling, consider:
 
