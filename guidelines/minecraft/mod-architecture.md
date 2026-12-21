@@ -115,6 +115,25 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - Respect the distinction between logical client and logical server execution.
 - Avoid introducing error handling that hides an incorrect lifecycle or side-loading design.
 
+### Networking and Thread Safety
+
+- MUST treat all data received from network packets as untrusted input.
+- MUST validate packet data on the receiving side before using it.
+- MUST perform game-state modifications on the appropriate game thread.
+- MUST NOT access or modify server-owned game state directly from a network
+  thread.
+- MUST schedule server-side operations through the appropriate server
+  execution mechanism.
+- MUST verify that the packet sender is authorized to perform the requested
+  operation.
+- MUST validate relevant conditions such as distance, dimension, permissions,
+  target existence, and current game state when applicable.
+- MUST NOT rely on client-side validation as a security boundary.
+- SHOULD keep packet handlers limited to decoding, validation, and scheduling
+  the actual operation.
+- SHOULD avoid sharing mutable data between threads without appropriate
+  synchronization.
+
 ## 12. Performance Considerations
 
 - Avoid unnecessary work in frequently executed code paths.
