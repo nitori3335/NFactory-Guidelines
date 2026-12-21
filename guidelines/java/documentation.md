@@ -12,9 +12,7 @@ This document defines documentation and commenting guidelines for NFactory Java 
 
 ## 2. Code Comments
 
-- **All source code comments must be written in English.**
-- JavaDoc must also be written in English.
-- Do not write comments in Japanese or mix Japanese and English.
+- Follow the language conventions defined in Section 8.
 - Write comments to explain why something is done, not merely what the code does.
 - Add comments when the implementation has non-obvious behavior, limitations, or important assumptions.
 - Avoid comments that repeat the meaning of clearly named variables or methods.
@@ -26,15 +24,6 @@ Example:
 
 ```java
 // The target loot table ID may be unavailable during this callback.
-if (isUnknownLootTable(lootTableId)) {
-    return;
-}
-```
-
-Avoid:
-
-```java
-// ルートテーブルIDが不明か確認する
 if (isUnknownLootTable(lootTableId)) {
     return;
 }
@@ -113,18 +102,16 @@ Example:
 - Document configuration options, their defaults, and valid ranges.
 - Explain the effects of changing configuration values.
 - Document important dependencies and compatibility requirements.
-- Keep user-facing documentation separate from internal implementation notes
-  when their audiences differ.
+- Keep user-facing documentation separate from internal implementation notes when their audiences differ.
 
 ### Language Conventions
 
-- MUST write source code comments and JavaDoc in English.
+- MUST write all source code comments and JavaDoc in English.
+- MUST NOT write source code comments or JavaDoc in Japanese or mix Japanese and English.
 - SHOULD write technical documentation, including README files, in English.
 - SHOULD write commit messages and pull request descriptions in English.
-- User-facing text, including localization resources, MUST use the language
-  appropriate to its intended audience.
-- Localization resources MUST NOT be restricted to English when the project
-  supports additional languages.
+- User-facing text, including localization resources, MUST use the language appropriate to its intended audience.
+- Localization resources MUST NOT be restricted to English when the project supports additional languages.
 - Keep language conventions consistent within each documentation category.
 
 ## 9. Documentation Maintenance
