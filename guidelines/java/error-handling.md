@@ -1,4 +1,3 @@
-
 # Java Error Handling Guidelines
 
 This document defines error handling rules for Java code in NFactory projects.
