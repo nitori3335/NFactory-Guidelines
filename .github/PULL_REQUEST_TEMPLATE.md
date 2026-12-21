@@ -1,4 +1,3 @@
-```markdown
 ## Summary
 
 Describe the purpose and scope of this change.
