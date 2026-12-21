@@ -13,52 +13,49 @@ Minecraft mod projects.
 
 ## 2. Responsibility Boundaries
 
-- Each package should have a clearly identifiable responsibility.
-- Keep classes in their respective responsibility-based packages, even when they belong to the same feature.
-- Do not group classes by feature merely because they work closely together.
-- Separate unrelated functionality even when the implementation is small.
-- Do not confuse responsibility separation with mandatory class separation.
-- A single class may be sufficient to represent a package's responsibility. However, do not create additional package layers without a clear reason.
+- Packages SHOULD group classes according to their primary technical responsibilities.
+- Classes with different responsibilities SHOULD be evaluated for separation.
+- Responsibility separation does not necessarily require separate classes or packages.
+- Classes MAY remain in the same package when separating them would reduce readability, maintainability, or clarity.
+- Package boundaries SHOULD make dependencies and responsibility ownership easier to understand.
 
 ## 3. Package Granularity
 
-- Avoid creating a package for every class.
-- Avoid excessively deep package hierarchies.
-- Do not create empty packages for functionality that may be implemented in the future.
-- Introduce subpackages when a responsibility becomes sufficiently large or contains distinct functional areas.
-- Prefer a small number of meaningful packages over many narrowly defined packages.
+- Packages SHOULD have a clear and cohesive responsibility.
+- Avoid both excessively broad packages and unnecessary package fragmentation.
+- Do not create separate packages solely to achieve a theoretical separation of responsibilities.
+- Package separation SHOULD provide a meaningful improvement in readability, maintainability, dependency management, or architectural clarity.
+- Do not create empty packages for anticipated future functionality.
+- Package structures SHOULD reflect existing responsibilities rather than hypothetical future expansion.
 
 ## 4. Responsibility-Oriented Organization
 
-- Organize classes primarily by their technical responsibility, not by the Minecraft object or feature they belong to.
-- Use consistent responsibility-based packages across NFactory projects.
-- Classes belonging to the same block, item, or feature should not be grouped into a dedicated package solely because they are related.
-- Place classes in their respective responsibility packages.
-- Use the following package names consistently when the corresponding
-  responsibilities exist:
+Organize packages primarily around technical responsibilities.
 
-  | Package | Responsibility |
-  |---|---|
-  | `block` | Block implementations |
-  | `blockentity` | Block entity implementations |
-  | `item` | Item implementations |
-  | `menu` | Menu and container logic |
-  | `screen` | Client-side screen implementations |
-  | `entity` | Entity implementations |
-  | `recipe` | Recipe implementations |
-  | `network` | Network packet definitions and handling |
-  | `config` | Configuration definitions and handling |
-  | `registry` | Registration code, when centralized registration is used |
-  | `mixin` | Mixin implementations |
-  | `client` | Other client-only functionality |
+Classes related to the same feature MAY be grouped together when doing so provides a clear and maintainable structure. However, feature cohesion alone does not justify placing unrelated responsibilities into the same package.
 
-- Do not create packages for responsibilities that do not exist in the project.
-- Do not create additional package layers solely to follow this list.
-- Avoid feature-specific package hierarchies that cause structural differences between projects.
-- Deviations from the standard package structure are exceptional and require a demonstrable technical necessity.
-- Convenience, feature cohesion, or anticipated future expansion alone are not sufficient reasons for deviation.
+The following package structure is a recommended starting point:
 
-This convention is intended to reduce structural inconsistencies between NFactory projects and make code easier to navigate across different mods.
+- `block`
+- `blockentity`
+- `item`
+- `menu`
+- `screen`
+- `entity`
+- `recipe`
+- `network`
+- `config`
+- `registry`
+- `mixin`
+- `client`
+
+Use only packages that correspond to actual responsibilities in the project.
+
+Projects MAY deviate from this structure when another organization provides clearer responsibility boundaries, dependency relationships, or maintainability.
+
+Deviations SHOULD be based on concrete architectural reasons rather than personal preference, convenience alone, or anticipated future expansion.
+
+Do not treat responsibility separation, class separation, and package separation as equivalent requirements.
 
 ## 5. Utility Classes
 
@@ -86,16 +83,11 @@ This convention is intended to reduce structural inconsistencies between NFactor
 
 ## 8. Minecraft-Specific Considerations
 
-- Organize blocks, items, enchantments, loot functionality, networking, and other systems according to their actual responsibilities.
-- Use consistent responsibility-based packages for Minecraft registration types across NFactory projects.
-- Do not introduce project-specific package structures merely because a mod has more registration types or features.
-- Keep registration code organized without allowing registration structure to dictate the entire package hierarchy.
-- MUST place Mixin classes under the `mixin` package.
-- MUST keep Mixin implementation details separate from ordinary feature logic.
-- MUST place client-only functionality under the `client` package.
-- MUST NOT place client-only classes in common packages.
-- SHOULD separate client and common Mixins into subpackages when they use
-  different Mixin configurations.
+- Mixin classes MUST be placed under the `mixin` package.
+- Client-only classes MUST be placed under the `client` package.
+- Common code MUST NOT directly reference client-only classes.
+- Mixin packages MAY be subdivided by target area or execution side when doing so improves clarity and maintainability.
+- Avoid unnecessary package nesting solely for organizational consistency.
 
 ### Example Package Structure
 
