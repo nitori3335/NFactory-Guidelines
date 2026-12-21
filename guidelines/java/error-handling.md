@@ -1,3 +1,4 @@
+
 # Java Error Handling Guidelines
 
 This document defines error handling rules for Java code in NFactory projects.
@@ -7,9 +8,9 @@ This document defines error handling rules for Java code in NFactory projects.
 - MUST handle failures explicitly and predictably.
 - MUST NOT silently ignore or swallow failures.
 - MUST preserve the original cause of an error when propagating or wrapping exceptions.
-- MUST handle failures explicitly and predictably.
-- MUST NOT silently ignore or swallow failures.
-- MUST preserve the original cause of an error when propagating or wrapping exceptions.
+- SHOULD handle errors at the layer that has enough context to make an appropriate decision.
+- SHOULD NOT use exceptions as a substitute for ordinary control flow.
+- SHOULD avoid introducing unnecessary complexity into normal execution paths.
 
 ## 2. Exception Handling
 
