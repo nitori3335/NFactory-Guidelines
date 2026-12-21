@@ -69,13 +69,11 @@ Additional rules:
 
 ## 5. Error Context
 
-- MUST NOT silently swallow exceptions.
 - MUST handle caught exceptions appropriately, including logging, propagation, or recovery when necessary.
 - MUST include the minimum information necessary to identify the cause of an error.
 - SHOULD identify the failed operation and relevant object or resource.
 - SHOULD preserve the original exception and stack trace when necessary for diagnosis.
 - MUST NOT log sensitive or unnecessarily large data.
-- MUST NOT continue as though an operation succeeded after it has failed.
 
 ## 6. User-Facing Messages
 
