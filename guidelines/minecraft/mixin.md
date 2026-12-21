@@ -100,7 +100,6 @@ public abstract class LootPoolMixin {
 ## 9. Overwrites
 
 - MUST NOT use `@Overwrite` unless no other technically viable approach exists due to structural limitations.
-- An exception is permitted only when it is demonstrated that no other technically viable approach exists due to structural limitations.
 - Convenience, implementation simplicity, or readability alone are never sufficient justification for using `@Overwrite`.
 - Any exception must include a clear explanation of why alternative approaches are impossible.
 - Preserve the original method contract unless a behavior change is explicitly intended.
