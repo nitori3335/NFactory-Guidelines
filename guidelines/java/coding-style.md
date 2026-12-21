@@ -22,7 +22,7 @@ This document defines general coding style guidelines for NFactory Java projects
 - SHOULD separate logically distinct sections with blank lines.
 - SHOULD avoid unnecessary blank lines and excessive vertical spacing.
 - SHOULD use IntelliJ IDEA's default formatting settings when no project-specific configuration exists.
-- MAY deviate from NFactory formatting conventions when doing so improves consistency or readability.
+- MAY deviate from general NFactory formatting conventions when doing so improves consistency or readability, provided that the deviation does not conflict with the project's committed formatter configuration.
 - MUST NOT reformat external code solely to enforce NFactory formatting conventions when doing so would reduce readability or consistency.
 
 The project may use Spotless or another formatter to enforce its formatting rules. The choice of formatter is project-specific.
