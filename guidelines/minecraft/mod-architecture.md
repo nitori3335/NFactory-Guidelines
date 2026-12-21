@@ -1,26 +1,27 @@
+
 # Minecraft Mod Architecture Guidelines
 
 This document defines architectural principles for Minecraft mods developed under NFactory.
 
 ## 1. Core Principles
 
-- SHOULD keep the overall architecture simple, consistent, and maintainable.
-- SHOULD separate responsibilities between components and systems.
-- SHOULD prefer explicit dependencies and clear execution flows.
-- SHOULD avoid unnecessary abstractions, indirection, and complexity.
-- SHOULD follow established NFactory conventions across projects.
-- SHOULD NOT introduce architectural patterns solely for hypothetical future requirements.
-- SHOULD prefer solutions supported by Minecraft or the mod loader before implementing custom infrastructure.
+- Keep the overall architecture simple, consistent, and maintainable.
+- Separate responsibilities between components and systems.
+- Prefer explicit dependencies and clear execution flows.
+- Avoid unnecessary abstractions, indirection, and complexity.
+- Follow established NFactory conventions across projects.
+- Do not introduce architectural patterns solely for hypothetical future requirements.
+- Prefer solutions supported by Minecraft or the mod loader before implementing custom infrastructure.
 
 ## 2. Main Mod Class
 
-- SHOULD keep the main mod class focused on initialization and high-level coordination.
-- MUST NOT place feature implementations or unrelated business logic in the main mod class.
-- SHOULD delegate registration and initialization tasks to their respective components.
-- SHOULD NOT turn the main mod class into a general-purpose access point for unrelated functionality.
-- SHOULD NOT use the main mod class as a container for arbitrary static fields and methods.
-- MAY define static constants required for mod identification or integration, such as `MOD_ID`.
-- SHOULD avoid mutable global state and unrelated static utility methods.
+- Keep the main mod class focused on initialization and high-level coordination.
+- Do not place feature implementations or unrelated business logic in the main mod class.
+- Delegate registration and initialization tasks to their respective components.
+- Avoid turning the main mod class into a general-purpose access point for unrelated functionality.
+- Do not use the main mod class as a container for arbitrary static fields and methods.
+- Static constants required for mod identification or integration, such as `MOD_ID`, are acceptable.
+- Avoid mutable global state and unrelated static utility methods.
 
 ## 3. Initialization and Lifecycle
 
@@ -120,19 +121,13 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - MUST treat all data received from network packets as untrusted input.
 - MUST validate packet data on the receiving side before using it.
 - MUST perform game-state modifications on the appropriate game thread.
-- MUST NOT access or modify server-owned game state directly from a network
-  thread.
-- MUST schedule server-side operations through the appropriate server
-  execution mechanism.
-- MUST verify that the packet sender is authorized to perform the requested
-  operation.
-- MUST validate relevant conditions such as distance, dimension, permissions,
-  target existence, and current game state when applicable.
+- MUST NOT access or modify server-owned game state directly from a network thread.
+- MUST schedule server-side operations through the appropriate server execution mechanism.
+- MUST verify that the packet sender is authorized to perform the requested operation.
+- MUST validate relevant conditions such as distance, dimension, permissions, target existence, and current game state when applicable.
 - MUST NOT rely on client-side validation as a security boundary.
-- SHOULD keep packet handlers limited to decoding, validation, and scheduling
-  the actual operation.
-- SHOULD avoid sharing mutable data between threads without appropriate
-  synchronization.
+- SHOULD keep packet handlers limited to decoding, validation, and scheduling the actual operation.
+- SHOULD avoid sharing mutable data between threads without appropriate synchronization.
 
 ## 13. Performance Considerations
 
