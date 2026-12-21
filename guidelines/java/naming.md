@@ -14,7 +14,7 @@ This document defines the naming conventions used across NFactory Java projects.
 | Element | Convention | Example |
 |---|---|---|
 | Package | `lowercase` | `loot.modifier` |
-| Class | `UpperCamelCase` | `LootContextHelper` |
+| Class | `UpperCamelCase` | `LootContextResolver` |
 | Interface | `UpperCamelCase` | `HateContainer` |
 | Enum | `UpperCamelCase` | `LootType` |
 | Method | `lowerCamelCase` | `getLootLevel()` |
@@ -22,19 +22,21 @@ This document defines the naming conventions used across NFactory Java projects.
 | Field | `lowerCamelCase` | `maxLevel` |
 | Constant | `UPPER_SNAKE_CASE` | `MAX_LEVEL` |
 | Enum constant | `UPPER_SNAKE_CASE` | `FISH_HATER` |
-| Type parameter | `UpperCamelCase` | `T`, `LootEntry` |
+| Type parameter | Single uppercase letter for conventional generic roles; descriptive `UpperCamelCase` for domain-specific roles | `T`, `E`, `K`, `V`, `LootEntry` |
 
 ## 3. Acronyms and Abbreviations
 
 Treat acronyms as ordinary words rather than writing them entirely in uppercase.
 
 | Avoid | Preferred |
-|---|---|
 | `JSONData` | `JsonData` |
 | `NBTTag` | `NbtTag` |
 | `APIHandler` | `ApiHandler` |
 | `URLPath` | `UrlPath` |
-| `getUUID()` | `getUuid()` |
+
+Names required by external APIs must preserve their original spelling. This includes overridden methods, implemented interface methods, and Mixin members that must match target members.
+
+For example, an overridden Minecraft method named `getUUID()` must remain `getUUID()`, even though NFactory's naming convention would otherwise prefer `getUuid()`.
 
 The same rule applies to variables and methods:
 
@@ -57,7 +59,8 @@ Use method prefixes according to their purpose.
 | `can` | Check whether an operation is possible | `canExtract()` |
 | `create` | Create an instance or object | `createModifier()` |
 | `calculate` | Perform a calculation | `calculateDamage()` |
-| `process` | Perform a processing operation | `processLoot()` |
+
+Avoid using `process` as a generic method prefix when a more precise verb describes the operation. Use it only when processing itself is the clearest description of the method's responsibility.
 
 Choose method names that describe the operation and its intent, rather than its implementation details.
 
