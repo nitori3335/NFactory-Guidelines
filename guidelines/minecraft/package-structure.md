@@ -84,7 +84,8 @@ Do not treat responsibility separation, class separation, and package separation
 ## 8. Minecraft-Specific Considerations
 
 - Mixin classes MUST be placed under the `mixin` package.
-- Client-only classes MUST be placed under the `client` package.
+- Client-only classes other than Mixin classes MUST be placed under the `client` package.
+- Client-only Mixin classes MAY be placed under the `mixin/client` package.
 - Common code MUST NOT directly reference client-only classes.
 - Mixin packages MAY be subdivided by target area or execution side when doing so improves clarity and maintainability.
 - Avoid unnecessary package nesting solely for organizational consistency.
