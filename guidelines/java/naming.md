@@ -29,6 +29,7 @@ This document defines the naming conventions used across NFactory Java projects.
 Treat acronyms as ordinary words rather than writing them entirely in uppercase.
 
 | Avoid | Preferred |
+|---|---|
 | `JSONData` | `JsonData` |
 | `NBTTag` | `NbtTag` |
 | `APIHandler` | `ApiHandler` |
@@ -38,7 +39,7 @@ Names required by external APIs must preserve their original spelling. This incl
 
 For example, an overridden Minecraft method named `getUUID()` must remain `getUUID()`, even though NFactory's naming convention would otherwise prefer `getUuid()`.
 
-The same rule applies to variables and methods:
+The same naming style applies to variables and methods:
 
 - `jsonData`
 - `nbtTag`
