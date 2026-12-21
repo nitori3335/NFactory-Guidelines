@@ -43,4 +43,49 @@ Additional rules:
 
 - SHOULD use `latest.log` for normal operational information and important diagnostic messages.
 - SHOULD use `debug.log` for detailed diagnostic information.
-- SHOULD use appropriate log levels and the configured logging framework to control which messages appear in
+- SHOULD use appropriate log levels and the configured logging framework to control which messages appear in each output.
+- MUST NOT introduce custom log files or logging systems when the existing logging configuration is sufficient.
+
+## 4. Duplicate and Excessive Logging
+
+- SHOULD avoid logging the same failure repeatedly at multiple layers without adding useful context.
+- SHOULD avoid logging inside frequently executed code paths unless the output is necessary and appropriately controlled.
+- MUST NOT leave unnecessary temporary debugging output in production code.
+- SHOULD avoid logging routine operations when the resulting output does not provide meaningful diagnostic value.
+- SHOULD consider the impact of repeated messages on log readability and performance.
+
+### Diagnostic Logging
+
+- MAY retain diagnostic logs in production when they provide useful information for troubleshooting during normal gameplay.
+- SHOULD keep diagnostic logs limited to meaningful events, such as mod compatibility issues, unusual errors, and unexpected states.
+- SHOULD avoid logs that are generated frequently during normal gameplay.
+
+### Temporary Debug Logging
+
+- MAY temporarily introduce high-frequency debug logs when necessary for investigating complex behavior.
+- MUST limit temporary debug output to 100 lines per investigation.
+- MUST remove temporary debug logs after the investigation is complete.
+- SHOULD prefer targeted logging over repeated or broad output.
+
+## 5. Error Context
+
+- MUST NOT silently swallow exceptions.
+- MUST handle caught exceptions appropriately, including logging, propagation, or recovery when necessary.
+- MUST include the minimum information necessary to identify the cause of an error.
+- SHOULD identify the failed operation and relevant object or resource.
+- SHOULD preserve the original exception and stack trace when necessary for diagnosis.
+- MUST NOT log sensitive or unnecessarily large data.
+- MUST NOT continue as though an operation succeeded after it has failed.
+
+## 6. User-Facing Messages
+
+- MUST use the appropriate API for the intended recipient.
+- MUST use the command feedback APIs provided by the target environment for command execution results.
+- MUST use the appropriate player message APIs for messages intended to be displayed directly to a player.
+- MUST keep player-facing error messages concise and limited to essential information.
+- MUST NOT expose internal exception details, stack traces, or implementation-specific information in player-facing messages.
+- MUST NOT use player-facing messages as a substitute for recording important diagnostic information.
+- SHOULD provide actionable information when the player can resolve the issue.
+- SHOULD direct players to logs or other diagnostic resources when additional technical information is necessary.
+
+Logging is acceptable when it provides useful diagnostic information without producing unnecessary noise or confusing internal logs with user-facing messages.
