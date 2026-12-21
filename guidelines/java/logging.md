@@ -52,16 +52,4 @@ This document defines logging policies for NFactory Java projects.
 - Do not send internal diagnostic details or stack traces to players.
 - Do not use player-facing messages as a substitute for recording important diagnostic information.
 
-## 7. Design Review
-
-When reviewing logging, consider:
-
-- Is the configured logger used consistently?
-- Is the output destination appropriate?
-- Is the log level appropriate?
-- Does the message provide useful diagnostic context?
-- Is the same event already logged elsewhere?
-- Could the output occur excessively frequently?
-- Is internal diagnostic information being exposed to users unnecessarily?
-
 Logging is acceptable when it provides useful diagnostic information without producing unnecessary noise or confusing internal logs with user-facing messages.
