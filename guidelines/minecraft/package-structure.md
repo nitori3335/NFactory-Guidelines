@@ -127,15 +127,4 @@ com.example.examplemod
 - Preserve functionality during structural refactoring.
 - Prefer incremental changes over large-scale restructuring without a clear benefit.
 
-## 10. Design Review
-
-When evaluating a package structure, consider:
-
-- Does each package have a clear responsibility?
-- Are closely related classes unnecessarily separated?
-- Are unrelated responsibilities grouped together?
-- Is the hierarchy deeper than necessary?
-- Are dependencies between packages understandable?
-- Does the structure reflect actual functionality rather than speculative future expansion?
-
 A package structure is acceptable when it makes the project easier to understand and maintain, not merely when it follows a particular visual pattern.
