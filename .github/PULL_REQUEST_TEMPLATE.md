@@ -37,7 +37,7 @@ Describe the purpose and scope of this change.
 - [ ] The injection point is as narrow as practical.
 - [ ] Newly introduced members follow naming conventions and use `@Unique` where required.
 - [ ] Compatibility with other Mixins and mods has been considered.
-- [ ] `@Overwrite` is not used, or its exceptional necessity is demonstrated.
+- [ ] `@Overwrite` is not used, or no other technically viable approach exists and the exception is documented.
 - [ ] Client/server loading constraints are respected.
 
 ### Package Structure
