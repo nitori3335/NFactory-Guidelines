@@ -117,6 +117,7 @@ com.example.examplemod
 ├── network
 ├── recipe
 └── registry
+```
 
 ## 9. Refactoring Existing Structures
 
