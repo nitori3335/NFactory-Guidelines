@@ -1,4 +1,3 @@
-
 # Java Coding Style
 
 This document defines general coding style guidelines for NFactory Java projects.
@@ -151,6 +150,6 @@ Logging policies, including log levels, output destinations, and diagnostic info
 - MUST use only language features supported by the Java version configured for the target project.
 - MUST NOT assume that a feature is available merely because it exists in a newer Java release.
 - SHOULD use `record` for immutable data carriers when supported by the target Java version and appropriate for the intended design.
-- SHOULD NOT use `var`; explicit types SHOULD be preferred.
+- SHOULD prefer explicit types over `var`.
 - MAY use `var` when matching existing external code conventions is necessary, such as when modifying or extending code that already uses `var`.
 - MUST NOT use `var` solely to shorten variable declarations.
