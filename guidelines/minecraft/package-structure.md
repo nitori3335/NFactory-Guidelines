@@ -40,7 +40,6 @@ The following package structure is a recommended starting point:
 - `blockentity`
 - `item`
 - `menu`
-- `screen`
 - `entity`
 - `recipe`
 - `network`
@@ -48,6 +47,10 @@ The following package structure is a recommended starting point:
 - `registry`
 - `mixin`
 - `client`
+
+Client-side presentation packages, such as `screen` and `renderer`, MUST be placed under `client`.
+
+Grouping classes by feature is optional and should not lead to unnecessary package fragmentation.
 
 Use only packages that correspond to actual responsibilities in the project.
 
