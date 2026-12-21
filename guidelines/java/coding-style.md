@@ -13,12 +13,21 @@ This document defines general coding style guidelines for NFactory Java projects
 
 ## 2. Formatting
 
-- Use consistent indentation throughout the project.
-- Use braces for control structures, even when the body contains only one statement.
-- Keep one statement per line.
-- Avoid excessively long lines when splitting them improves readability.
-- Separate logically distinct sections with blank lines.
-- Avoid unnecessary blank lines and excessive vertical spacing.
+- MUST use four spaces for indentation.
+- MUST NOT use tab characters for indentation.
+- MUST use braces for control structures, even when the body contains only one statement.
+- MUST keep one statement per line.
+- SHOULD keep lines within 120 characters.
+- SHOULD separate logically distinct sections with blank lines.
+- SHOULD avoid unnecessary blank lines and excessive vertical spacing.
+- MUST follow the formatting configuration established by the project.
+- MUST keep `.editorconfig` and formatter configuration consistent with this document.
+
+The project may use Spotless or another formatter to enforce its formatting rules.
+The choice of formatter is project-specific.
+
+When formatting rules conflict, the project's committed formatter configuration
+and `.editorconfig` take precedence over individual IDE defaults.
 
 Example:
 
@@ -33,6 +42,18 @@ Avoid:
 ```java
 if (isEnabled) process();
 ```
+
+### Import Organization
+
+- MUST NOT use wildcard imports.
+- SHOULD group imports into the following categories:
+  1. Java standard library
+  2. Third-party libraries
+  3. Minecraft and mod-loader APIs
+  4. Project-local classes
+- SHOULD sort imports alphabetically within each group.
+- MUST separate static imports from regular imports.
+- MUST remove unused imports.
 
 ## 3. Methods
 
@@ -118,3 +139,16 @@ Logging policies, including log levels, output destinations, and diagnostic info
 - Remove obsolete code only after confirming that it is no longer needed.
 - Do not introduce abstractions or dependencies without a concrete benefit.
 - Verify affected functionality after significant changes.
+
+## 12. Java Language Features
+
+- MUST use only language features supported by the Java version configured
+  for the target project.
+- MUST NOT assume that a feature is available merely because it exists in
+  a newer Java release.
+- SHOULD use `record` for immutable data carriers when its semantics fit
+  the intended design.
+- MAY use `var` when the initializer makes the variable's type immediately
+  clear.
+- SHOULD use explicit types when `var` would make the code harder to understand.
+- MUST NOT use `var` merely to shorten declarations.
