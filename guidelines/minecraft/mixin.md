@@ -99,9 +99,10 @@ public abstract class LootPoolMixin {
 
 ## 9. Overwrites
 
-- Avoid `@Overwrite` whenever a suitable injection technique can achieve the intended behavior.
-- Use `@Overwrite` only when replacing the target method is necessary and no suitable, maintainable alternative exists.
-- Document why an overwrite is required and why narrower injection techniques are insufficient.
+- `@Overwrite` is prohibited by default.
+- An exception is permitted only when it is demonstrated that no other technically viable approach exists due to structural limitations.
+- Convenience, implementation simplicity, or readability alone are never sufficient justification for using `@Overwrite`.
+- Any exception must include a clear explanation of why alternative approaches are impossible.
 - Preserve the original method contract unless a behavior change is explicitly intended.
 - Consider compatibility with other Mixins and mods that may modify or overwrite the same method.
 - Keep overwritten implementations as close to the original behavior as possible, except for the changes required by the feature.
