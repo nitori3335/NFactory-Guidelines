@@ -47,8 +47,8 @@ This document defines logging policies for NFactory Java projects.
 ## 6. User-Facing Messages
 
 - Use the appropriate API for the intended recipient.
-- Use command feedback APIs, such as `sendSuccess` and `sendFailure`, for command execution results when applicable.
-- Use player message APIs, such as `sendSystemMessage`, for messages intended to be displayed directly to a player.
+- Use the command feedback APIs provided by the target environment for command execution results.
+- Use the appropriate player message APIs for messages intended to be displayed directly to a player.
 - Do not send internal diagnostic details or stack traces to players.
 - Do not use player-facing messages as a substitute for recording important diagnostic information.
 
