@@ -4,21 +4,21 @@ This document defines documentation and commenting guidelines for NFactory Java 
 
 ## 1. Core Principles
 
-- Documentation should explain intent, constraints, and behavior that cannot be easily understood from the code itself.
-- Prefer self-explanatory code over comments that merely restate implementation details.
-- Keep documentation accurate and consistent with the actual implementation.
-- Avoid redundant, misleading, or outdated comments.
-- Document non-obvious decisions and important design constraints.
+- SHOULD explain intent, constraints, and behavior that cannot be easily understood from the code itself.
+- SHOULD prefer self-explanatory code over comments that merely restate implementation details.
+- MUST keep documentation accurate and consistent with the actual implementation.
+- SHOULD avoid redundant, misleading, or outdated comments.
+- SHOULD document non-obvious decisions and important design constraints.
 
 ## 2. Code Comments
 
-- Follow the language conventions defined in Section 8.
-- Write comments to explain why something is done, not merely what the code does.
-- Add comments when the implementation has non-obvious behavior, limitations, or important assumptions.
-- Avoid comments that repeat the meaning of clearly named variables or methods.
-- Keep comments close to the code they describe.
-- Update or remove comments whenever the related implementation changes.
-- Do not leave commented-out code in the project. Use version control to preserve previous implementations.
+- MUST follow the language conventions defined in Section 8.
+- SHOULD write comments to explain why something is done, not merely what the code does.
+- SHOULD add comments when the implementation has non-obvious behavior, limitations, or important assumptions.
+- SHOULD avoid comments that repeat the meaning of clearly named variables or methods.
+- SHOULD keep comments close to the code they describe.
+- MUST update or remove comments whenever the related implementation changes.
+- MUST NOT leave commented-out code in the project. Use version control to preserve previous implementations.
 
 Example:
 
@@ -31,9 +31,9 @@ if (isUnknownLootTable(lootTableId)) {
 
 ## 3. JavaDoc
 
-Use JavaDoc for public APIs and elements whose behavior or usage requires explanation.
+SHOULD use JavaDoc for public APIs and elements whose behavior or usage requires explanation.
 
-JavaDoc should describe:
+JavaDoc SHOULD describe:
 
 - The purpose and responsibility of the element.
 - Important behavior or side effects.
@@ -41,7 +41,7 @@ JavaDoc should describe:
 - Parameter requirements and return-value semantics.
 - Exceptions that callers may need to handle.
 
-Use the appropriate tags:
+SHOULD use the appropriate tags:
 
 - `@param` for parameters.
 - `@return` for return values.
@@ -49,27 +49,27 @@ Use the appropriate tags:
 - `@see` for related APIs.
 - `@deprecated` when an API is deprecated.
 
-Avoid JavaDoc that only repeats the method or class name.
+SHOULD avoid JavaDoc that only repeats the method or class name.
 
 ## 4. Public APIs
 
-- Document public APIs intended for use by other classes or projects.
-- Clearly distinguish supported behavior from implementation details.
-- Document compatibility expectations and important limitations.
-- Avoid exposing internal implementation details as part of public documentation.
-- Do not promise behavior that the implementation does not guarantee.
+- SHOULD document public APIs intended for use by other classes or projects.
+- SHOULD clearly distinguish supported behavior from implementation details.
+- SHOULD document compatibility expectations and important limitations.
+- SHOULD avoid exposing internal implementation details as part of public documentation.
+- MUST NOT promise behavior that the implementation does not guarantee.
 
 ## 5. Complex Logic and Algorithms
 
-- Explain the reasoning behind non-obvious algorithms.
-- Document important mathematical assumptions, data representations, and boundary conditions.
-- Explain unusual bit operations, packing schemes, or low-level optimizations.
-- Prefer a concise explanation of the algorithm over line-by-line comments.
-- Include references to relevant specifications or external documentation when necessary.
+- SHOULD explain the reasoning behind non-obvious algorithms.
+- SHOULD document important mathematical assumptions, data representations, and boundary conditions.
+- SHOULD explain unusual bit operations, packing schemes, or low-level optimizations.
+- SHOULD prefer a concise explanation of the algorithm over line-by-line comments.
+- SHOULD include references to relevant specifications or external documentation when necessary.
 
 ## 6. Workarounds and Compatibility
 
-When implementing a workaround for an external library, framework, or game-version issue:
+When implementing a workaround for an external library, framework, or game-version issue, SHOULD:
 
 - Explain the original problem.
 - Explain why the workaround is necessary.
@@ -99,10 +99,10 @@ Example:
 
 ## 8. Configuration and User-Facing Documentation
 
-- Document configuration options, their defaults, and valid ranges.
-- Explain the effects of changing configuration values.
-- Document important dependencies and compatibility requirements.
-- Keep user-facing documentation separate from internal implementation notes when their audiences differ.
+- SHOULD document configuration options, their defaults, and valid ranges.
+- SHOULD explain the effects of changing configuration values.
+- SHOULD document important dependencies and compatibility requirements.
+- SHOULD keep user-facing documentation separate from internal implementation notes when their audiences differ.
 
 ### Language Conventions
 
@@ -110,14 +110,14 @@ Example:
 - MUST NOT write source code comments or JavaDoc in Japanese or mix Japanese and English.
 - SHOULD write technical documentation, including README files, in English.
 - SHOULD write commit messages and pull request descriptions in English.
-- User-facing text, including localization resources, MUST use the language appropriate to its intended audience.
-- Localization resources MUST NOT be restricted to English when the project supports additional languages.
-- Keep language conventions consistent within each documentation category.
+- MUST use the language appropriate to the intended audience for user-facing text, including localization resources.
+- MUST NOT restrict localization resources to English when the project supports additional languages.
+- SHOULD keep language conventions consistent within each documentation category.
 
 ## 9. Documentation Maintenance
 
-- Update documentation when behavior or public interfaces change.
-- Remove obsolete documentation.
-- Do not document speculative features as if they already exist.
-- Keep examples consistent with the current API.
-- Prefer documenting stable behavior rather than temporary implementation details.
+- SHOULD update documentation when behavior or public interfaces change.
+- MUST NOT retain obsolete documentation.
+- MUST NOT document speculative features as if they already exist.
+- SHOULD keep examples consistent with the current API.
+- SHOULD prefer documenting stable behavior rather than temporary implementation details.
