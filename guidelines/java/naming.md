@@ -1,3 +1,4 @@
+
 # Java Naming Conventions
 
 This document defines the naming conventions used across NFactory Java projects.
@@ -60,17 +61,11 @@ Examples:
 | URL | `URLPath` | `urlPath` |
 | UUID | `UUIDResolver` | `uuidResolver` |
 
-Use established acronym spellings consistently throughout the project.
-
-When multiple acronyms or words are combined and readability becomes unclear, prioritize clear word boundaries and readability.
-
 Names required by external APIs must preserve their original spelling. This includes overridden methods, implemented interface methods, and Mixin members that must match target members.
 
 For example, an overridden Minecraft method named `getUUID()` must remain `getUUID()`.
 
 ## 4. Method Naming
-
-Use method prefixes according to their purpose.
 
 | Prefix | Purpose | Example |
 |---|---|---|
