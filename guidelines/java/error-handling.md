@@ -119,17 +119,6 @@ Exception handling and logging are related but separate responsibilities. This d
 - Remove obsolete exception handling when the underlying failure conditions change.
 - Update error messages and documentation when behavior changes.
 
-## 12. Design Review
 
-When reviewing error handling, consider:
-
-- Is the failure handled at the appropriate layer?
-- Is the exception type appropriate?
-- Is the original cause preserved?
-- Could the exception be propagated instead of caught?
-- Is any exception being silently ignored?
-- Is recovery behavior valid and predictable?
-- Are resources and thread interruption handled correctly?
-- Could the handling conceal an underlying design problem?
 
 Error handling is acceptable when failures remain observable, meaningful, and predictable without adding unnecessary complexity.
