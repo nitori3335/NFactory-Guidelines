@@ -182,11 +182,10 @@ When reviewing a Mixin, consider:
 - Are naming conventions followed?
 - Are newly introduced members appropriately marked with `@Unique`?
 - Could the implementation conflict with other mods?
-- Is an overwrite genuinely necessary?
+- Is `@Overwrite` used? If so, is the absence of any technically viable alternative demonstrated?
 - Are injection requirements and priorities justified?
 - Does the injected logic introduce unnecessary overhead?
 - Are client/server loading constraints respected?
 - Is the reason for the Mixin documented?
-- Is `@Overwrite` used? If so, is the absence of any technically viable alternative demonstrated?
 
 A Mixin is acceptable when it provides necessary functionality with the smallest practical impact on the target system.
