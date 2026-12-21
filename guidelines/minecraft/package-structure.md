@@ -1,6 +1,7 @@
-# Java Package Structure Guidelines
+# Minecraft Mod Package Structure Guidelines
 
-This document defines package organization principles for NFactory projects, with a focus on Minecraft mod development.
+This document defines package organization principles for NFactory
+Minecraft mod projects.
 
 ## 1. Core Principles
 
@@ -32,7 +33,27 @@ This document defines package organization principles for NFactory projects, wit
 - Organize classes primarily by their technical responsibility, not by the Minecraft object or feature they belong to.
 - Use consistent responsibility-based packages across NFactory projects.
 - Classes belonging to the same block, item, or feature should not be grouped into a dedicated package solely because they are related.
-- Place classes in their respective responsibility packages, such as `block`, `blockentity`, `menu`, `screen`, and `recipe`.
+- Place classes in their respective responsibility packages.
+- Use the following package names consistently when the corresponding
+  responsibilities exist:
+
+  | Package | Responsibility |
+  |---|---|
+  | `block` | Block implementations |
+  | `blockentity` | Block entity implementations |
+  | `item` | Item implementations |
+  | `menu` | Menu and container logic |
+  | `screen` | Client-side screen implementations |
+  | `entity` | Entity implementations |
+  | `recipe` | Recipe implementations |
+  | `network` | Network packet definitions and handling |
+  | `config` | Configuration definitions and handling |
+  | `registry` | Registration code, when centralized registration is used |
+  | `mixin` | Mixin implementations |
+  | `client` | Other client-only functionality |
+
+- Do not create packages for responsibilities that do not exist in the project.
+- Do not create additional package layers solely to follow this list.
 - Avoid feature-specific package hierarchies that cause structural differences between projects.
 - Deviations from the standard package structure are exceptional and require a demonstrable technical necessity.
 - Convenience, feature cohesion, or anticipated future expansion alone are not sufficient reasons for deviation.
@@ -69,8 +90,33 @@ This convention is intended to reduce structural inconsistencies between NFactor
 - Use consistent responsibility-based packages for Minecraft registration types across NFactory projects.
 - Do not introduce project-specific package structures merely because a mod has more registration types or features.
 - Keep registration code organized without allowing registration structure to dictate the entire package hierarchy.
-- Place Mixin classes according to their target or functional responsibility when practical.
-- Keep Mixin implementation details separate from ordinary feature logic when that separation improves clarity.
+- MUST place Mixin classes under the `mixin` package.
+- MUST keep Mixin implementation details separate from ordinary feature logic.
+- MUST place client-only functionality under the `client` package.
+- MUST NOT place client-only classes in common packages.
+- SHOULD separate client and common Mixins into subpackages when they use
+  different Mixin configurations.
+
+### Example Package Structure
+
+```text
+com.example.examplemod
+├── ExampleMod.java
+├── block
+├── blockentity
+├── client
+│   ├── renderer
+│   └── screen
+├── config
+├── entity
+├── item
+├── menu
+├── mixin
+│   ├── common
+│   └── client
+├── network
+├── recipe
+└── registry
 
 ## 9. Refactoring Existing Structures
 
