@@ -4,7 +4,7 @@ This document defines rules for using Mixin in NFactory Minecraft projects.
 
 ## 1. Core Principles
 
-- Use Mixin only when the required behavior cannot be achieved appropriately through existing Minecraft, Forge, or mod APIs.
+- Use Mixin only when the required behavior cannot be achieved appropriately through existing Minecraft, mod-loader, or mod APIs.
 - Prefer public APIs, events, extension points, and registries over Mixin whenever they provide a suitable solution.
 - Keep Mixin modifications as small and localized as possible.
 - Avoid modifying behavior unrelated to the intended functionality.
@@ -55,22 +55,28 @@ MixinExtras should be used to improve injection precision, compatibility, and re
 - Verify target signatures against the actual Minecraft or dependency source for the supported version.
 - Do not assume that a target's implementation remains unchanged between versions.
 
-## 6. Method and Field Naming
+## 6. Mixin Class and Member Naming
 
 - Follow the standard NFactory Java naming conventions.
+- Name Mixin classes after their target classes, using the `<TargetClass>Mixin` suffix.
+- When multiple Mixins target the same class, add a descriptive purpose to distinguish them.
 - Prefix Mixin-injected methods and fields with the mod ID to reduce naming conflicts.
-- Use descriptive names that identify their purpose.
+- Use `@Unique` for newly introduced fields and methods unless they intentionally implement or override a target interface member or another documented exception applies.
+- Use descriptive names that identify each member's purpose.
 - Avoid generic names that may collide with other injected members.
 
 Example:
 
 ```java
-@Unique
-private int crazyenchant$cachedLevel;
+@Mixin(LootPool.class)
+public abstract class LootPoolMixin {
+    @Unique
+    private int crazyenchant$cachedLevel;
 
-@Unique
-private void crazyenchant$processLoot() {
-    // Implementation
+    @Unique
+    private void crazyenchant$processLoot() {
+        // Implementation
+    }
 }
 ```
 
@@ -81,6 +87,7 @@ private void crazyenchant$processLoot() {
 - Avoid shadowing members that can be accessed through safer alternatives.
 - Use `@Final` when the target field is final and the Mixin declaration requires it.
 - Do not modify shadowed fields unless the intended behavior explicitly requires it.
+- Preserve the exact names and signatures required to match target members.
 
 ## 8. Accessors and Invokers
 
@@ -88,18 +95,32 @@ private void crazyenchant$processLoot() {
 - Avoid injecting logic merely to expose a field or method.
 - Keep access interfaces focused on the members they expose.
 - Use descriptive method names and follow the standard naming conventions.
+- Preserve names and signatures required by the target members or Mixin annotation contracts.
 
-## 9. Compatibility and Conflicts
+## 9. Overwrites
+
+- Avoid `@Overwrite` whenever a suitable injection technique can achieve the intended behavior.
+- Use `@Overwrite` only when replacing the target method is necessary and no suitable, maintainable alternative exists.
+- Document why an overwrite is required and why narrower injection techniques are insufficient.
+- Preserve the original method contract unless a behavior change is explicitly intended.
+- Consider compatibility with other Mixins and mods that may modify or overwrite the same method.
+- Keep overwritten implementations as close to the original behavior as possible, except for the changes required by the feature.
+
+## 10. Compatibility and Conflicts
 
 - Consider that other mods may modify the same target.
 - Avoid unnecessary assumptions about method execution order.
 - Use injection requirements and expectations deliberately.
+- Use `require` to enforce a minimum number of successful injections when the feature depends on those injections being applied.
+- Use a permissive requirement only when the injection is intentionally optional and the feature can safely operate without it. Document that behavior.
+- Use `expect` as a diagnostic expectation for injection counts, not as a replacement for runtime injection requirements.
+- Keep the default Mixin priority unless a specific compatibility requirement justifies changing it.
+- Document the reason whenever a non-default priority or permissive injection setting is necessary.
 - Do not suppress Mixin failures merely to make startup appear successful.
-- Do not use excessively permissive injection settings without a documented reason.
 - Test compatibility with relevant dependencies and supported configurations.
 - Document known conflicts and version-specific workarounds.
 
-## 10. Performance
+## 11. Performance
 
 - Avoid expensive operations inside frequently executed injected methods.
 - Do not allocate unnecessary objects during tick, rendering, or other high-frequency operations.
@@ -107,14 +128,17 @@ private void crazyenchant$processLoot() {
 - Cache values only when necessary and when cache invalidation can be handled correctly.
 - Ensure injected logic does not introduce unnecessary overhead when its functionality is inactive.
 
-## 11. Client and Server Separation
+## 12. Client and Server Separation
 
-- Keep client-only Mixins separate from common and server-side Mixins.
-- Do not reference client-only classes from Mixins that may be loaded on a dedicated server.
+Follow the client/server separation rules defined in [Mod Architecture](mod-architecture.md).
+
+Mixin-specific requirements:
+
 - Verify the side restrictions and loading behavior of each Mixin configuration.
+- Ensure client-only Mixins are registered only in appropriate client environments.
 - Test dedicated server startup when common Mixins are introduced.
 
-## 12. Mixin Configuration
+## 13. Mixin Configuration
 
 - Keep Mixin configurations organized and consistent.
 - Use descriptive configuration names.
@@ -126,7 +150,7 @@ private void crazyenchant$processLoot() {
 - Keep refmap generation and configuration consistent with the project build setup.
 - Ensure that every registered Mixin configuration corresponds to an existing configuration file.
 
-## 13. Documentation
+## 14. Documentation
 
 For non-trivial Mixins, document:
 
@@ -138,16 +162,16 @@ For non-trivial Mixins, document:
 
 Keep explanations concise and written in English.
 
-## 14. Testing and Maintenance
+## 15. Testing and Maintenance
 
 - Verify that the injection succeeds on every supported target version.
 - Check startup logs for Mixin warnings and errors.
 - Confirm that the intended behavior works in-game.
 - Test relevant interactions with other mods when practical.
-- Revisit Mixins when Minecraft, Forge, or target dependencies are updated.
+- Revisit Mixins when Minecraft, the mod loader, or target dependencies are updated.
 - Remove Mixins when an appropriate public API becomes available.
 
-## 15. Design Review
+## 16. Design Review
 
 When reviewing a Mixin, consider:
 
@@ -155,7 +179,10 @@ When reviewing a Mixin, consider:
 - Is the injection point as narrow as practical?
 - Is the target stable?
 - Are naming conventions followed?
+- Are newly introduced members appropriately marked with `@Unique`?
 - Could the implementation conflict with other mods?
+- Is an overwrite genuinely necessary?
+- Are injection requirements and priorities justified?
 - Does the injected logic introduce unnecessary overhead?
 - Are client/server loading constraints respected?
 - Is the reason for the Mixin documented?
