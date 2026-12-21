@@ -21,7 +21,7 @@ This document defines error handling rules for Java code in NFactory projects.
 - MUST NOT catch `Throwable` in ordinary application logic.
 - MAY catch `Exception` at a deliberate boundary when handling a broad range of exceptions is necessary.
 - MAY catch `Throwable` only at a top-level failure boundary when required for crash reporting, failure recording, or cleanup. In such cases, it MUST be rethrown unless the runtime or framework contract explicitly requires otherwise.
-- MAY use `try-catch` when required by technical constraints of Minecraft, Forge, Mixin, or other APIs, even when ordinary exception handling would not otherwise require it. Such usage MUST have a clear technical justification and MUST NOT silently discard failures.
+- MAY use `try-catch` when required by technical constraints of Minecraft, a mod loader, Mixin, or other APIs, even when ordinary exception handling would not otherwise require it. Such usage MUST have a clear technical justification and MUST NOT silently discard failures.
 - Do not catch errors that the current layer cannot meaningfully recover from.
 - Keep `try` blocks as small as practical.
 
@@ -71,7 +71,7 @@ try {
 - Do not use `Optional` as a replacement for every nullable field or method parameter.
 - Do not use `Optional.get()` without first establishing that a value is present.
 - Avoid unnecessary null checks when the contract already guarantees a non-null value.
-- When interacting with Minecraft, Forge, or other external APIs, account for their nullability contracts and handle nullable values appropriately at the boundary.
+- When interacting with Minecraft, a mod loader, or other external APIs, account for their nullability contracts and handle nullable values appropriately at the boundary.
 - Do not assume that external APIs always return non-null values unless their contracts guarantee it.
 
 ## 6. Resource Management
@@ -81,7 +81,7 @@ try {
 - Avoid manually managing resource lifecycles when try-with-resources is suitable.
 - Keep resource ownership clear.
 - Do not close resources owned and managed by another component unless explicitly required.
-- Resources owned by Minecraft or Forge MUST NOT be closed or released by a mod unless the relevant API explicitly requires it.
+- Resources owned by Minecraft or the mod loader MUST NOT be closed or released by a mod unless the relevant API explicitly requires it.
 - Resources created or acquired and owned by the mod MUST be released at the appropriate time.
 - Resources passed to asynchronous operations or callbacks MUST remain valid for the duration of their use.
 
@@ -91,7 +91,7 @@ try {
 - When catching `InterruptedException`, restore the interrupt status with `Thread.currentThread().interrupt()` if the interruption cannot be propagated.
 - Propagate `InterruptedException` when the method contract allows it.
 - Avoid continuing operations that should stop after an interruption.
-- Do not independently change or clear the interrupt status of threads managed by Minecraft, Forge, or other frameworks without a clear technical reason.
+- Do not independently change or clear the interrupt status of threads managed by Minecraft, a mod loader, or other frameworks without a clear technical reason.
 
 ## 8. Error Types and Recovery
 
