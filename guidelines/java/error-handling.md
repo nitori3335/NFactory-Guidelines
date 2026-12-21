@@ -7,15 +7,14 @@ This document defines error handling rules for Java code in NFactory projects.
 - MUST handle failures explicitly and predictably.
 - MUST NOT silently ignore or swallow failures.
 - MUST preserve the original cause of an error when propagating or wrapping exceptions.
-- SHOULD handle errors at the layer that has enough context to make an appropriate decision.
-- SHOULD NOT use exceptions as a substitute for ordinary control flow.
-- SHOULD avoid introducing unnecessary complexity into normal execution paths.
+- MUST handle failures explicitly and predictably.
+- MUST NOT silently ignore or swallow failures.
+- MUST preserve the original cause of an error when propagating or wrapping exceptions.
 
 ## 2. Exception Handling
 
 - Catch exceptions only when there is a meaningful action to take.
 - Avoid catching exceptions merely to prevent a method from terminating.
-- MUST NOT silently ignore caught exceptions.
 - SHOULD catch the most specific exception type that can be handled appropriately.
 - SHOULD NOT use overly broad exception catches such as `catch (Exception)` in ordinary application logic.
 - MUST NOT catch `Throwable` in ordinary application logic.
@@ -29,8 +28,7 @@ This document defines error handling rules for Java code in NFactory projects.
 
 - Allow exceptions to propagate when the current layer cannot handle them appropriately.
 - Do not catch and rethrow an exception without adding meaningful context or performing necessary cleanup.
-- When wrapping an exception, preserve the original cause.
-- Avoid replacing a meaningful exception with a generic exception that loses diagnostic information.
+- SHOULD NOT replace a meaningful exception with a generic exception that loses diagnostic information.
 - Use exception types that accurately represent the failure.
 - When exceptions cannot be propagated due to framework or API constraints, handle them according to the relevant contract while preserving enough information to diagnose the original failure.
 - When adding context to an exception, include information that helps the caller identify the failed operation or affected object.
@@ -113,7 +111,6 @@ Exception handling and logging are related but separate responsibilities. This d
 
 - Logging an exception does not replace the need for appropriate exception propagation or recovery.
 - Do not suppress an exception merely because it has already been logged.
-- Avoid logging the same exception repeatedly across multiple layers unless additional diagnostic context is provided.
 - When reporting errors to players, do not expose internal implementation details or stack traces.
 - Provide appropriate diagnostic information through logs when additional technical details are needed.
 
