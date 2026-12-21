@@ -172,20 +172,4 @@ Keep explanations concise and written in English.
 - Revisit Mixins when Minecraft, the mod loader, or target dependencies are updated.
 - Remove Mixins when an appropriate public API becomes available.
 
-## 16. Design Review
-
-When reviewing a Mixin, consider:
-
-- Is Mixin genuinely necessary?
-- Is the injection point as narrow as practical?
-- Is the target stable?
-- Are naming conventions followed?
-- Are newly introduced members appropriately marked with `@Unique`?
-- Could the implementation conflict with other mods?
-- Is `@Overwrite` used? If so, is the absence of any technically viable alternative demonstrated?
-- Are injection requirements and priorities justified?
-- Does the injected logic introduce unnecessary overhead?
-- Are client/server loading constraints respected?
-- Is the reason for the Mixin documented?
-
 A Mixin is acceptable when it provides necessary functionality with the smallest practical impact on the target system.
