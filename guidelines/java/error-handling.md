@@ -51,12 +51,26 @@ try {
 
 ## 5. Null Handling
 
-- Define whether `null` is an acceptable value for each relevant method or field.
+- MUST define whether `null` is an acceptable value for each relevant method
+  or field.
+- SHOULD use nullability annotations when the project has adopted a
+  consistent annotation library.
+- MUST use the same nullability annotation conventions consistently within
+  a project.
+- MUST NOT mix incompatible nullability annotation systems without a clear
+  technical reason.
+- MUST NOT introduce a new annotation dependency solely for isolated
+  nullability declarations.
+- SHOULD use non-null declarations by default when the chosen annotation
+  system supports that convention.
 - Avoid returning `null` when a more explicit representation is appropriate.
-- Use `Optional` primarily for return values that may legitimately have no result.
-- Do not use `Optional` as a replacement for every nullable field or method parameter.
+- Use `Optional` primarily for return values that may legitimately have
+  no result.
+- Do not use `Optional` as a replacement for every nullable field or method
+  parameter.
 - Do not use `Optional.get()` without first establishing that a value is present.
-- Avoid unnecessary null checks when the contract already guarantees a non-null value.
+- Avoid unnecessary null checks when the contract already guarantees a
+  non-null value.
 
 ## 6. Resource Management
 
