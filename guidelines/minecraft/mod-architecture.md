@@ -19,6 +19,8 @@ This document defines architectural principles for Minecraft mods developed unde
 - Delegate registration and initialization tasks to their respective components.
 - Avoid turning the main mod class into a general-purpose access point for unrelated functionality.
 - Do not use the main mod class as a container for arbitrary static fields and methods.
+- Static constants required for mod identification or integration, such as `MOD_ID`, are acceptable.
+- Avoid mutable global state and unrelated static utility methods.
 
 ## 3. Initialization and Lifecycle
 
@@ -67,6 +69,8 @@ This document defines architectural principles for Minecraft mods developed unde
 - Ensure that common initialization is safe in both client and dedicated server environments.
 - Keep rendering, screens, key bindings, and other client-specific behavior in appropriate client-side components.
 - Do not assume that single-player execution makes client/server separation unnecessary.
+- Consider the logical side on which an operation executes, not only the physical distribution environment.
+- Ensure that code accessing client-only resources or APIs cannot be executed from server-side code paths.
 
 ## 8. Events and Hooks
 
@@ -97,12 +101,19 @@ This document defines architectural principles for Minecraft mods developed unde
 
 ## 11. Error Handling and Logging
 
-- Handle failures at the layer responsible for responding to them.
-- Preserve useful diagnostic information when reporting errors.
-- Avoid silently ignoring failures that can affect functionality.
-- Use appropriate logging levels.
-- Avoid excessive logging during frequently executed operations.
-- Do not use logging as a substitute for proper error handling.
+Follow the rules defined in [Java Error Handling](../java/error-handling.md) and [Java Logging](../java/logging.md).
+
+Handle failures at the layer responsible for responding to them. Preserve useful diagnostic information and avoid silently suppressing failures.
+
+### Minecraft Runtime Considerations
+
+- Follow the contracts and lifecycle requirements of Minecraft and the mod loader.
+- Do not suppress registry, resource-loading, networking, or lifecycle failures without an appropriate recovery strategy.
+- Handle invalid configuration and persistent data safely.
+- Validate data received from external sources, including configuration files, NBT, and network packets.
+- Keep internal diagnostics separate from player-facing messages.
+- Respect the distinction between logical client and logical server execution.
+- Avoid introducing error handling that hides an incorrect lifecycle or side-loading design.
 
 ## 12. Performance Considerations
 
@@ -141,6 +152,7 @@ When reviewing a mod architecture, consider:
 - Is client/server separation safe?
 - Are existing Minecraft systems being used appropriately?
 - Are optional integrations isolated?
+- Are external inputs validated at appropriate boundaries?
 - Is the architecture more complex than the requirements justify?
 
 An architecture is acceptable when it makes the mod predictable, understandable, and maintainable without introducing unnecessary complexity.
