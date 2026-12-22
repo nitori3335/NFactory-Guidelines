@@ -34,7 +34,7 @@ Use `UPPER_SNAKE_CASE` for constants, typically `static final` fields representi
 
 Static final fields that hold service instances or other non-constant objects, such as loggers, are not automatically considered constants and SHOULD use `lowerCamelCase`.
 
-MAY use `LOGGER` for static final logger instances to follow established Minecraft modding conventions.
+For static final logger instances, MAY use `LOGGER` to follow established Minecraft modding conventions.
 
 Fields that are only `final` but are not constants must use `lowerCamelCase`.
 
