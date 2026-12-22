@@ -35,7 +35,7 @@ Describe the purpose and scope of this change.
 
 - [ ] Mixin is necessary and no suitable existing API is available.
 - [ ] The injection point is as narrow as practical.
-- [ ] Injection point stability across supported Minecraft and Forge versions has been considered.
+- [ ] Injection point stability across supported Minecraft and mod-loader versions has been considered.
 - [ ] Newly introduced members follow naming conventions and use `@Unique` where required.
 - [ ] Compatibility with other Mixins and mods has been considered.
 - [ ] `@Overwrite` is not used, or no other technically viable approach exists and the exception is documented.
