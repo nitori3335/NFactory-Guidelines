@@ -34,6 +34,8 @@ Use `UPPER_SNAKE_CASE` for constants, typically `static final` fields representi
 
 Static final fields that hold service instances or other non-constant objects, such as loggers, are not automatically considered constants and SHOULD use `lowerCamelCase`.
 
+MAY use `LOGGER` for static final logger instances to follow established Minecraft modding conventions.
+
 Fields that are only `final` but are not constants must use `lowerCamelCase`.
 
 For example:
@@ -87,6 +89,7 @@ Examples:
 - MUST keep the mod ID prefix lowercase.
 - MUST preserve the target's original spelling for members that must match target members, such as `@Shadow` members.
 - MUST NOT apply the mod ID prefix requirement to Mixin-only members that are not merged into the target class.
+- MAY use the mod ID prefix for Mixin injection handler methods, such as methods annotated with `@Inject`, `@Redirect`, or `@ModifyVariable`. The prefix is not required for these methods.
 
 Example:
 
