@@ -30,7 +30,9 @@ This document defines the naming conventions used across NFactory Java projects.
 | Enum constant | `UPPER_SNAKE_CASE` | `FISH_HATER` |
 | Type parameter | Single uppercase letter for conventional generic roles; descriptive `UpperCamelCase` for domain-specific roles | `T`, `E`, `K`, `V`, `LootEntry` |
 
-Use `UPPER_SNAKE_CASE` for constants, typically `static final` fields.
+Use `UPPER_SNAKE_CASE` for constants, typically `static final` fields representing fixed values.
+
+Static final fields that hold service instances or other non-constant objects, such as loggers, are not automatically considered constants and SHOULD use `lowerCamelCase`.
 
 Fields that are only `final` but are not constants must use `lowerCamelCase`.
 
@@ -38,7 +40,8 @@ For example:
 
 ```java
 private static final int MAX_LEVEL = 255;
-private static final Logger LOGGER = ...;
+
+private static final Logger logger = ...;
 
 private final ResourceLocation registryKey;
 ```
@@ -80,14 +83,17 @@ Examples:
 
 ## 5. Mixin Naming Exceptions
 
-- MUST prefix Mixin-injected methods and fields with the lowercase mod ID.
+- MUST prefix newly introduced fields and methods that are merged into the target class with the lowercase mod ID, unless their names or behavior are governed by a specific Mixin annotation contract or another documented exception.
 - MUST keep the mod ID prefix lowercase.
+- MUST preserve the target's original spelling for members that must match target members, such as `@Shadow` members.
+- MUST NOT apply the mod ID prefix requirement to Mixin-only members that are not merged into the target class.
 
 Example:
 
 ```java
-crazyenchant$getHate()
+crazyenchant$calculateHate()
 crazyenchant$setHate(int hate)
+crazyenchant$storedHate
 ```
 
 This convention is an exception to the normal method and field naming rules.
