@@ -58,14 +58,14 @@ MixinExtras should be used to improve injection precision, compatibility, and re
 ## 6. Mixin Class and Member Naming
 
 - MUST follow the standard NFactory Java naming conventions.
-- MUST name Mixin classes after their target classes, using the `<TargetClass>Mixin` suffix.
-- SHOULD add a descriptive purpose when multiple Mixins target the same class.
+- MUST name Mixin classes using the target class name and the `Mixin` suffix.
+- MAY insert a descriptive purpose between the target class name and the `Mixin` suffix when necessary to distinguish multiple Mixins targeting the same class.
 - Mixin-injected methods and fields MUST follow the mod ID prefix convention defined in [Java Naming](../java/naming.md).
-- MUST use `@Unique` for newly introduced fields and methods unless they intentionally implement or override a target interface member or another documented exception applies.
+- MUST use `@Unique` for newly introduced members that are merged into the target class, unless their names or behavior are governed by a specific Mixin annotation contract or another documented exception applies.
 - SHOULD use descriptive names that identify each member's purpose.
 - SHOULD avoid generic names that may collide with other injected members.
 
-Example:
+Examples:
 
 ```java
 @Mixin(LootPool.class)
@@ -78,6 +78,14 @@ public abstract class LootPoolMixin {
         // Implementation
     }
 }
+```
+
+When multiple Mixins target the same class:
+
+```java
+LootPoolMixin
+LootPoolValidationMixin
+LootPoolCompatibilityMixin
 ```
 
 ## 7. Shadow Members
@@ -111,7 +119,7 @@ public abstract class LootPoolMixin {
 - SHOULD consider that other mods may modify the same target.
 - SHOULD NOT make unnecessary assumptions about method execution order.
 - SHOULD use injection requirements and expectations deliberately.
-- MUST use `require` to enforce a minimum number of successful injections when the feature depends on those injections being applied.
+- MUST enforce an appropriate minimum injection count for required injections, either through an explicit `require` value or the project's configured default requirement.
 - MAY use a permissive requirement only when the injection is intentionally optional and the feature can safely operate without it. Such behavior MUST be documented.
 - SHOULD use `expect` as a diagnostic expectation for injection counts, not as a replacement for runtime injection requirements.
 - SHOULD keep the default Mixin priority unless a specific compatibility requirement justifies changing it.
