@@ -45,6 +45,8 @@ private static final int MAX_LEVEL = 255;
 
 private static final Logger logger = ...;
 
+private static final Logger LOGGER = ...;
+
 private final ResourceLocation registryKey;
 ```
 
