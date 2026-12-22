@@ -110,7 +110,7 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - MUST follow the contracts and lifecycle requirements of Minecraft and the mod loader.
 - MUST NOT suppress registry, resource-loading, networking, or lifecycle failures without an appropriate recovery strategy.
 - MUST handle configuration and persistent data safely.
-- External input validation MUST follow the rules defined in [Java Error Handling](../java/error-handling.md#4-external-input-validation).
+- External input validation MUST follow the rules defined in [Java Error Handling](../java/error-handling.md#4-validation-and-preconditions).
 - SHOULD keep internal diagnostics separate from player-facing messages.
 - SHOULD respect the distinction between logical client and logical server execution.
 - SHOULD NOT introduce error handling that hides an incorrect lifecycle or side-loading design.
@@ -124,6 +124,7 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 - MUST schedule server-side operations through the appropriate server execution mechanism.
 - MUST verify that the packet sender is authorized to perform the requested operation.
 - MUST validate relevant conditions such as distance, dimension, permissions, target existence, and current game state when applicable.
+- MUST revalidate mutable game-state conditions on the appropriate game thread immediately before applying the requested operation.
 - MUST NOT rely on client-side validation as a security boundary.
 - SHOULD keep packet handlers limited to decoding, validation, and scheduling the actual operation.
 - SHOULD avoid sharing mutable data between threads without appropriate synchronization.
@@ -140,7 +141,8 @@ Handle failures at the layer responsible for responding to them. Preserve useful
 ## 14. External Integrations
 
 - SHOULD keep optional mod integrations separate from core functionality.
-- MUST check whether an optional dependency is available before accessing its classes or APIs.
+- MUST verify the availability and compatibility of optional dependencies before accessing their APIs.
+- MUST isolate optional integration code to prevent unintended class loading when the optional dependency is absent.
 - MUST ensure that the absence of an optional dependency does not prevent the base mod from loading.
 - SHOULD avoid coupling core functionality to optional integrations.
 - SHOULD keep compatibility workarounds documented and isolated where practical.
