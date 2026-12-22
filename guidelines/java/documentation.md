@@ -12,7 +12,7 @@ This document defines documentation and commenting guidelines for NFactory Java 
 
 ## 2. Code Comments
 
-- MUST follow the language conventions defined in Section 8.
+- MUST follow the language conventions defined in Section 9.
 - SHOULD write comments to explain why something is done, not merely what the code does.
 - SHOULD add comments when the implementation has non-obvious behavior, limitations, or important assumptions.
 - SHOULD avoid comments that repeat the meaning of clearly named variables or methods.
@@ -104,7 +104,7 @@ Example:
 - SHOULD document important dependencies and compatibility requirements.
 - SHOULD keep user-facing documentation separate from internal implementation notes when their audiences differ.
 
-### Language Conventions
+## 9. Language Conventions
 
 - MUST write all source code comments and JavaDoc in English.
 - MUST NOT write source code comments or JavaDoc in Japanese or mix Japanese and English.
@@ -114,7 +114,7 @@ Example:
 - MUST NOT restrict localization resources to English when the project supports additional languages.
 - SHOULD keep language conventions consistent within each documentation category.
 
-## 9. Documentation Maintenance
+## 10. Documentation Maintenance
 
 - SHOULD update documentation when behavior or public interfaces change.
 - MUST NOT retain obsolete documentation.
