@@ -120,6 +120,8 @@ com.example.examplemod
 - Inspect the existing package structure and dependencies before moving classes.
 - Avoid moving classes solely to make the hierarchy look more uniform.
 - Update imports, references, access modifiers, and related documentation when changing package boundaries.
+- Check the impact of package changes on package-private access and other visibility-dependent code.
+- When moving public classes, evaluate potential source and binary compatibility impacts for external consumers.
 - Preserve functionality during structural refactoring.
 - Prefer incremental changes over large-scale restructuring without a clear benefit.
 
