@@ -41,9 +41,9 @@ Additional rules:
 
 ### Log File Destinations
 
-- SHOULD use `latest.log` for normal operational information and important diagnostic messages.
-- SHOULD use `debug.log` for detailed diagnostic information.
-- SHOULD use appropriate log levels and the configured logging framework to control which messages appear in each output.
+- SHOULD use appropriate log levels to distinguish normal operational information from detailed diagnostic information.
+- SHOULD configure the logging framework to route messages to appropriate output destinations based on their log levels and the project's logging configuration.
+- MUST NOT make application code directly dependent on specific log file names or output destinations.
 - MUST NOT introduce custom log files or logging systems when the existing logging configuration is sufficient.
 
 ## 4. Duplicate and Excessive Logging
