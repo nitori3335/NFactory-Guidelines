@@ -153,4 +153,4 @@ Logging policies, including log levels, output destinations, and diagnostic info
 - SHOULD prefer explicit types over `var`.
 - MAY use `var` when the initializer makes the variable's type immediately clear and using `var` does not reduce readability.
 - MAY use `var` when matching existing external code conventions is necessary, such as when modifying or extending code that already uses `var`.
-- MUST NOT use `var` solely to shorten variable declarations.
+- MUST NOT use `var` when it makes the code less readable or obscures the variable's type.
