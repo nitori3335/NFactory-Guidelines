@@ -48,7 +48,7 @@ try {
 - Validate external input at appropriate boundaries.
 - Do not repeat the same validation unnecessarily across trusted internal calls.
 - Reject invalid arguments with appropriate exceptions when a method's contract requires valid input.
-- Use `IllegalArgumentException` for invalid arguments.
+- Use `IllegalArgumentException` for invalid method arguments when no more appropriate exception type or framework-specific error handling mechanism exists.
 - Use `IllegalStateException` when an object or system is in an invalid state for the requested operation.
 - Avoid returning misleading default values when an operation has actually failed.
 - Keep validation logic close to the boundary where untrusted or externally supplied data enters the system.
@@ -59,7 +59,7 @@ try {
 ## 5. Null Handling
 
 - MUST define whether `null` is an acceptable value for each relevant method or field.
-- MUST use `@NonNull` and `@Nullable` annotations wherever explicitly declaring non-nullability or nullability is necessary.
+- MUST use the nullability annotations defined by the project's chosen annotation system wherever explicit nullability declarations are necessary.
 - MUST use the same nullability annotation conventions consistently within a project.
 - MUST NOT mix incompatible nullability annotation systems without a clear technical reason.
 - MUST NOT introduce a new annotation dependency solely for isolated nullability declarations.
